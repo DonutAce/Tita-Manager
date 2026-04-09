@@ -1,4 +1,4 @@
-// js/home.js
+﻿// js/home.js
 import { auth, db, doc, getDoc } from "./firebase.js";
 
 // DOM elements (hero-section counters)
@@ -15,7 +15,7 @@ function setStat(el, value) {
 auth.onAuthStateChanged(async (user) => {
   if (!user) {
     // If no user, redirect to login
-    window.location.href = "log-in.html";
+    window.location.href = "Log-in.html";
     return;
   }
 
@@ -35,7 +35,7 @@ auth.onAuthStateChanged(async (user) => {
       setStat(tasksElement, tasksDone);
       setStat(achievementsElement, achievements);
     } else {
-      // No profile found — initialize with zeros
+      // No profile found - initialize with zeros
       setStat(xpElement, 0);
       setStat(tasksElement, 0);
       setStat(achievementsElement, 0);
@@ -44,3 +44,4 @@ auth.onAuthStateChanged(async (user) => {
     console.error("Error loading home stats:", err);
   }
 });
+

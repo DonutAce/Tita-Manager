@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script type="module" src="../../js/game-exp.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fact or Fake - Extended Edition</title>
@@ -177,8 +178,33 @@
       { text: "A year on Mercury is shorter than a year on Earth.", correct: true },
       { text: "Spiders are insects.", correct: false },
       { text: "Humans can survive in space without a suit for a few minutes.", correct: false },
+      { text: "The Pacific Ocean is the largest ocean on Earth.", correct: true },
+      { text: "Venus is hotter than Mercury.", correct: true },
+      { text: "Some bamboo plants can grow nearly a meter in one day.", correct: true },
+      { text: "Diamonds are made of compressed coal.", correct: false },
+      { text: "Bananas are berries.", correct: true },
+      { text: "A day on Mars is longer than a day on Earth.", correct: true },
+      { text: "The Great Wall of China was built in a single year.", correct: false },
+      { text: "Penguins live only in the Southern Hemisphere.", correct: true },
+      { text: "The human body has four lungs.", correct: false },
+      { text: "Lightning is hotter than the surface of the Sun.", correct: true },
+      { text: "Glass is a liquid at room temperature.", correct: false },
+      { text: "There are more trees on Earth than stars in the Milky Way.", correct: true },
+      { text: "Sound travels faster in metal than in air.", correct: true },
+      { text: "You can fold a paper in half more than 50 times.", correct: false },
+      { text: "Cows have four stomach compartments.", correct: true },
+      { text: "Octopuses have blue blood.", correct: true }
     ];
 
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    const sessionStatements = shuffle([...statements]);
     let currentIndex = 0;
     let score = 0;
 
@@ -188,14 +214,14 @@
     const nextBtn = document.getElementById("nextBtn");
 
     function showQuestion() {
-      const current = statements[currentIndex];
+      const current = sessionStatements[currentIndex];
       statementEl.textContent = current.text;
       feedbackEl.textContent = "";
       nextBtn.style.display = "none";
     }
 
     function checkAnswer(isFact) {
-      const current = statements[currentIndex];
+      const current = sessionStatements[currentIndex];
       const correct = current.correct === isFact;
 
       if (correct) {
@@ -213,11 +239,19 @@
 
     function nextQuestion() {
       currentIndex++;
-      if (currentIndex < statements.length) {
+      if (currentIndex < sessionStatements.length) {
         showQuestion();
       } else {
         statementEl.textContent = "🎉 Game Over!";
-        feedbackEl.textContent = `You scored ${score} out of ${statements.length}!`;
+        feedbackEl.textContent = `You scored ${score} out of ${sessionStatements.length}!`;
+        const award = Math.max(5, Math.min(30, score * 3));
+        if (window.tmAwardGameXp) {
+          window.tmAwardGameXp({
+            gameId: "fact-or-fake",
+            amount: award,
+            dailyCap: 60
+          });
+        }
         feedbackEl.style.color = "yellow";
         document.querySelector(".buttons").style.display = "none";
         nextBtn.style.display = "none";

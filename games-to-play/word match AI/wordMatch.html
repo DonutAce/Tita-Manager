@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script type="module" src="../../js/game-exp.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Word Match Game</title>
@@ -92,6 +93,20 @@
       { word: "Happy", meaning: "Feeling joy" },
       { word: "Strong", meaning: "Having great power" },
       { word: "Quiet", meaning: "Making little noise" },
+      { word: "Swift", meaning: "Moving very fast" },
+      { word: "Ancient", meaning: "Very old" },
+      { word: "Bright", meaning: "Giving off a lot of light" },
+      { word: "Curious", meaning: "Eager to learn" },
+      { word: "Generous", meaning: "Willing to give" },
+      { word: "Hidden", meaning: "Not easy to see" },
+      { word: "Loyal", meaning: "Faithful and true" },
+      { word: "Rapid", meaning: "Happening quickly" },
+      { word: "Sturdy", meaning: "Strong and solid" },
+      { word: "Vast", meaning: "Very large" },
+      { word: "Witty", meaning: "Clever and funny" },
+      { word: "Calm", meaning: "Peaceful and relaxed" },
+      { word: "Drowsy", meaning: "Sleepy" },
+      { word: "Elegant", meaning: "Graceful and stylish" }
     ];
 
     let cards = [];
@@ -100,15 +115,25 @@
     let score = 0;
 
     function shuffle(array) {
-      return array.sort(() => Math.random() - 0.5);
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function getRandomPairs(count) {
+      const pool = shuffle([...words]);
+      return pool.slice(0, Math.max(2, Math.min(count, pool.length)));
     }
 
     function setupGame() {
       const gameDiv = document.getElementById("game");
       gameDiv.innerHTML = "";
       const allCards = [];
+      const pairs = getRandomPairs(6);
 
-      words.forEach((item) => {
+      pairs.forEach((item) => {
         allCards.push({ text: item.word, pair: item.meaning });
         allCards.push({ text: item.meaning, pair: item.word });
       });
@@ -147,6 +172,13 @@
         messageDiv.textContent = "✅ Correct Match!";
         messageDiv.style.color = "green";
         score++;
+        if (window.tmAwardGameXp) {
+          window.tmAwardGameXp({
+            gameId: "word-match",
+            amount: 2,
+            dailyCap: 50
+          });
+        }
         document.getElementById("score").textContent = "Score: " + score;
         firstChoice.div.style.background = "#c8f7c5";
         secondChoice.div.style.background = "#c8f7c5";

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors</title>
+    <script type="module" src="../../js/game-exp.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 30px;
+            font-size: 40px;
+        }
+
+        .arena {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            font-size: 80px;
+        }
+
+        .label {
+            font-size: 20px;
+        }
+
+        .buttons {
+            margin-top: 40px;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 15px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .rock { background: #ff6b6b; }
+        .paper { background: #4ecdc4; }
+        .scissors { background: #ffe66d; }
+
+        #result {
+            margin-top: 30px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        #score {
+            margin-top: 15px;
+            font-size: 20px;
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            50% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+            100% { transform: rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>✊ Rock Paper Scissors ✋</h1>
+
+    <div class="arena">
+        <div>
+            <div id="playerChoice">❔</div>
+            <div class="label">You</div>
+        </div>
+
+        <div>
+            <div id="botChoice">❔</div>
+            <div class="label">Bot</div>
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button class="rock" onclick="play('rock')">✊ Rock</button>
+        <button class="paper" onclick="play('paper')">✋ Paper</button>
+        <button class="scissors" onclick="play('scissors')">✌️ Scissors</button>
+    </div>
+
+    <div id="result"></div>
+    <div id="score">Player: 0 | Bot: 0</div>
+
+    <script>
+        let playerScore = 0;
+        let botScore = 0;
+
+        const emoji = {
+            rock: "✊",
+            paper: "✋",
+            scissors: "✌️"
+        };
+
+        function getBotChoice(playerChoice) {
+            const beats = { rock: "paper", paper: "scissors", scissors: "rock" };
+            const loses = { rock: "scissors", paper: "rock", scissors: "paper" };
+            const roll = Math.random();
+            if (roll < 0.75) return beats[playerChoice]; // bot wins
+            if (roll < 0.95) return playerChoice; // draw
+            return loses[playerChoice]; // player wins (rare)
+        }
+
+        function play(playerChoice) {
+            const botChoice = getBotChoice(playerChoice);
+
+            const playerDiv = document.getElementById("playerChoice");
+            const botDiv = document.getElementById("botChoice");
+
+            playerDiv.textContent = emoji[playerChoice];
+            botDiv.textContent = emoji[botChoice];
+
+            playerDiv.classList.add("shake");
+            botDiv.classList.add("shake");
+
+            setTimeout(() => {
+                playerDiv.classList.remove("shake");
+                botDiv.classList.remove("shake");
+            }, 500);
+
+            let result = "";
+
+            if (playerChoice === botChoice) {
+                result = "It's a Draw!";
+            } 
+            else if (
+                (playerChoice === "rock" && botChoice === "scissors") ||
+                (playerChoice === "paper" && botChoice === "rock") ||
+                (playerChoice === "scissors" && botChoice === "paper")
+            ) {
+                result = "You Win! 🎉";
+                playerScore++;
+                if (window.tmAwardGameXp) {
+                    window.tmAwardGameXp({
+                        gameId: "rock-paper-scissors",
+                        amount: 3,
+                        dailyCap: 30
+                    });
+                }
+            } 
+            else {
+                result = "Bot Wins! 🤖";
+                botScore++;
+            }
+
+            document.getElementById("result").textContent = result;
+            document.getElementById("score").textContent =
+                "Player: " + playerScore + " | Bot: " + botScore;
+        }
+    </script>
+
+</body>
+</html>

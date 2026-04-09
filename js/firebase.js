@@ -1,21 +1,23 @@
-// js/firebase.js
+// Firebase bootstrap and shared exports for the web app.
 
-// Import Firebase (v10.14.0)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
 import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  fetchSignInMethodsForEmail,
   GoogleAuthProvider,
   signInWithPopup,
+  linkWithCredential,
   signInAnonymously,
-  signOut   // <-- added
+  signOut
 } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
 import {
   getFirestore,
   doc,
   setDoc,
   getDoc,
+  getDocs,
   collection,
   addDoc,
   updateDoc,
@@ -23,11 +25,10 @@ import {
   serverTimestamp,
   query,
   where,
+  limit,
   orderBy,
   onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
-
-// ✅ Import Firebase Storage
 import {
   getStorage,
   ref,
@@ -36,7 +37,6 @@ import {
   deleteObject
 } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-storage.js";
 
-// 🔹 Firebase project config
 const firebaseConfig = {
   apiKey: "AIzaSyDvt6rS1kUABxrZm164x7s_ljCFFGuhuas",
   authDomain: "tita-e88bc.firebaseapp.com",
@@ -47,13 +47,11 @@ const firebaseConfig = {
   measurementId: "G-CM0F09PQ84"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const storage = getStorage(app);
 
-// Export everything
 export {
   app,
   auth,
@@ -61,13 +59,16 @@ export {
   storage,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  fetchSignInMethodsForEmail,
   GoogleAuthProvider,
   signInWithPopup,
+  linkWithCredential,
   signInAnonymously,
-  signOut,  // <-- export signOut
+  signOut,
   doc,
   setDoc,
   getDoc,
+  getDocs,
   collection,
   addDoc,
   updateDoc,
@@ -75,6 +76,7 @@ export {
   serverTimestamp,
   query,
   where,
+  limit,
   orderBy,
   onSnapshot,
   ref,

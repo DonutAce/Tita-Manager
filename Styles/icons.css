@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-25..200&display=block');
+
+:root {
+  --tm-icon-grad: 0;
+  --tm-icon-weight: 500;
+  --tm-icon-fill: 0;
+  --tm-icon-opsz: 24;
+}
+
+[data-theme="dark"],
+[data-theme="aurora"],
+[data-theme="ember"],
+[data-theme="olive"] {
+  --tm-icon-grad: -25;
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: normal;
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  vertical-align: middle;
+  flex-shrink: 0;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings:
+    'FILL' var(--tm-icon-fill, 0),
+    'wght' var(--tm-icon-weight, 500),
+    'GRAD' var(--tm-icon-grad, 0),
+    'opsz' var(--tm-icon-opsz, 24);
+}
+
+.icon-current {
+  color: currentColor;
+}
+
+.icon-accent {
+  color: var(--accent);
+}
+
+.icon-heading {
+  font-size: 1.15em;
+  margin-right: 0.45rem;
+}
+
+.icon-leading {
+  font-size: 1.2em;
+  margin-right: 0.5rem;
+}
+
+.icon-trailing {
+  font-size: 1.2em;
+  margin-left: 0.5rem;
+}
+
+.icon-filled {
+  --tm-icon-fill: 1;
+}
+
+.icon-strong {
+  --tm-icon-weight: 600;
+}
+
+.icon-sm {
+  font-size: 1.05em;
+}
+
+.icon-lg {
+  font-size: 1.55em;
+}
+
+.icon-xl {
+  font-size: 1.9em;
+}
+
+.nav-link .material-symbols-outlined,
+.menu-btn .material-symbols-outlined,
+.close-btn .material-symbols-outlined,
+.search-close .material-symbols-outlined,
+.attachment-link .material-symbols-outlined,
+.submit-btn .material-symbols-outlined,
+.create-btn .material-symbols-outlined,
+.add-task-btn .material-symbols-outlined,
+.new-note-btn .material-symbols-outlined,
+.folder-tab .material-symbols-outlined,
+.priority-option .material-symbols-outlined,
+.btn-primary .material-symbols-outlined,
+.btn-secondary .material-symbols-outlined,
+.product-price .material-symbols-outlined,
+.save-btn .material-symbols-outlined,
+.glass-btn .material-symbols-outlined,
+.theme-refresh .material-symbols-outlined,
+.task-meta .material-symbols-outlined,
+.leaderboard-exp .material-symbols-outlined,
+.faq-toggle.material-symbols-outlined {
+  font-size: 1.3em;
+}
+
+.card-icon,
+.feature-icon,
+.icons,
+.help-icon-large,
+.category-icon,
+.contact-icon,
+.settings-icon,
+.game-icon,
+.feedback-avatar,
+.floating-emoji,
+.folder-icon,
+.achievement-icon,
+.card-plus {
+  color: var(--accent);
+}
+
+.card-icon.material-symbols-outlined,
+.feature-icon.material-symbols-outlined,
+.icons.material-symbols-outlined,
+.help-icon-large.material-symbols-outlined,
+.category-icon.material-symbols-outlined,
+.contact-icon.material-symbols-outlined,
+.settings-icon.material-symbols-outlined,
+.game-icon.material-symbols-outlined,
+.feedback-avatar .material-symbols-outlined,
+.floating-emoji.material-symbols-outlined,
+.folder-icon.material-symbols-outlined,
+.achievement-icon .material-symbols-outlined,
+.card-plus .material-symbols-outlined,
+.theme-refresh .material-symbols-outlined,
+.contact-content .material-symbols-outlined,
+.banner-content h1 .material-symbols-outlined,
+.wizard-header h1 .material-symbols-outlined,
+.panel-header h2 .material-symbols-outlined,
+.info-section h2 .material-symbols-outlined,
+.progress-section h2 .material-symbols-outlined,
+.achievements-section h2 .material-symbols-outlined,
+.ach-modal-content h2 .material-symbols-outlined,
+.games-arena > h2 .material-symbols-outlined,
+.contact-header h2 .material-symbols-outlined,
+.team-showcase > h2 .material-symbols-outlined,
+.section-header h2 .material-symbols-outlined,
+.header h1 .material-symbols-outlined {
+  font-size: 1.15em;
+}
+
+.feedback-avatar .material-symbols-outlined,
+.floating-emoji.material-symbols-outlined,
+.card-icon.material-symbols-outlined,
+.game-icon.material-symbols-outlined,
+.settings-icon.material-symbols-outlined,
+.help-icon-large.material-symbols-outlined,
+.icons.material-symbols-outlined,
+.achievement-icon .material-symbols-outlined,
+.card-plus .material-symbols-outlined {
+  --tm-icon-fill: 1;
+  --tm-icon-opsz: 48;
+  font-size: clamp(1.75rem, 1.2em, 2.9rem);
+}
+
+.material-symbols-outlined.star {
+  --tm-icon-opsz: 24;
+}
+
+.menu-btn,
+.btn-primary,
+.btn-secondary,
+.create-btn,
+.save-btn,
+.priority-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.task-checkbox:checked + .checkbox-label::after {
+  content: 'check';
+  font-family: 'Material Symbols Outlined';
+  font-size: 1rem;
+  font-variation-settings:
+    'FILL' 1,
+    'wght' 700,
+    'GRAD' var(--tm-icon-grad, 0),
+    'opsz' 24;
+}
+
+.note-card.pinned::after {
+  content: 'push_pin';
+  font-family: 'Material Symbols Outlined';
+  font-size: 1.1rem;
+  line-height: 1;
+  font-variation-settings:
+    'FILL' 1,
+    'wght' 500,
+    'GRAD' var(--tm-icon-grad, 0),
+    'opsz' 24;
+}

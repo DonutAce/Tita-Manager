@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script type="module" src="../../js/themed-alert.js"></script>
+  <script type="module" src="../../js/game-exp.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Game 🐍</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4c3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      color: #827717;
+    }
+
+    #game-container {
+      position: relative;
+      background: #dcedc8;
+      border: 3px solid #827717;
+      width: 400px;
+      height: 400px;
+      margin-bottom: 20px;
+    }
+
+    canvas {
+      background-color: #f9fbe7;
+      display: block;
+      margin: auto;
+    }
+
+    #score {
+      font-size: 20px;
+      font-weight: bold;
+      color: #33691e;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #827717;
+      color: white;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #558b2f;
+    }
+  </style>
+</head>
+<body>
+  <h1>Snake Game 🐍</h1>
+  <div id="game-container">
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+  </div>
+  <p id="score">Score: 0</p>
+  <button id="startBtn">Start Game</button>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("score");
+    const startBtn = document.getElementById("startBtn");
+
+    const box = 20; // size of one block
+    let snake = [];
+    let food = {};
+    let direction = "RIGHT";
+    let score = 0;
+    let game;
+
+    function init() {
+      snake = [{x: 8*box, y: 10*box}];
+      direction = "RIGHT";
+      score = 0;
+      spawnFood();
+      clearInterval(game);
+      game = setInterval(draw, 100);
+      document.addEventListener("keydown", changeDirection);
+    }
+
+    function spawnFood() {
+      food = {
+        x: Math.floor(Math.random() * 20) * box,
+        y: Math.floor(Math.random() * 20) * box
+      };
+    }
+
+    function changeDirection(event) {
+      if(event.key === "ArrowUp" && direction !== "DOWN") direction = "UP";
+      if(event.key === "ArrowDown" && direction !== "UP") direction = "DOWN";
+      if(event.key === "ArrowLeft" && direction !== "RIGHT") direction = "LEFT";
+      if(event.key === "ArrowRight" && direction !== "LEFT") direction = "RIGHT";
+    }
+
+    function draw() {
+      ctx.clearRect(0,0,canvas.width, canvas.height);
+
+      // draw snake
+      for(let i=0;i<snake.length;i++){
+        ctx.fillStyle = (i===0) ? "#33691e" : "#689f38";
+        ctx.fillRect(snake[i].x, snake[i].y, box, box);
+        ctx.strokeStyle = "#827717";
+        ctx.strokeRect(snake[i].x, snake[i].y, box, box);
+      }
+
+      // draw food
+      ctx.fillStyle = "#d32f2f";
+      ctx.fillRect(food.x, food.y, box, box);
+
+      // move snake
+      let snakeX = snake[0].x;
+      let snakeY = snake[0].y;
+
+      if(direction === "LEFT") snakeX -= box;
+      if(direction === "RIGHT") snakeX += box;
+      if(direction === "UP") snakeY -= box;
+      if(direction === "DOWN") snakeY += box;
+
+      // eat food
+      if(snakeX === food.x && snakeY === food.y){
+        score += 10;
+        scoreEl.textContent = "Score: " + score;
+        spawnFood();
+      } else {
+        snake.pop(); // remove tail
+      }
+
+      // add new head
+      let newHead = {x: snakeX, y: snakeY};
+      
+      // check collisions
+      if(snakeX < 0 || snakeX >= canvas.width || snakeY < 0 || snakeY >= canvas.height || collision(newHead, snake)){
+        clearInterval(game);
+        if (window.tmAwardGameXp) {
+          const award = Math.max(6, Math.min(40, Math.floor(score / 10)));
+          window.tmAwardGameXp({
+            gameId: "snake",
+            amount: award,
+            dailyCap: 80
+          });
+        }
+        alert("Game Over! Your Score: " + score);
+        return;
+      }
+
+      snake.unshift(newHead);
+    }
+
+    function collision(head, array){
+      for(let i=0; i<array.length; i++){
+        if(head.x === array[i].x && head.y === array[i].y) return true;
+      }
+      return false;
+    }
+
+    startBtn.addEventListener("click", init);
+  </script>
+</body>
+</html>

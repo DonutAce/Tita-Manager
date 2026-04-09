@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -11,234 +11,252 @@
     <link rel="stylesheet" href="Styles/prof.css">
     <link rel="stylesheet" href="Styles/sidebar.css">
     <link rel="stylesheet" href="Styles/navbar.css">
+    <link rel="stylesheet" href="themes/theme.css">
     <link rel="icon" type="image/png" href="Images/icon-logo.png">
 </head>
 
 <body>
-    <!-- Loading Screen -->
-    <div id="loadingScreen">
-        <div class="loader"></div>
-        <p>Loading Profile...</p>
-    </div>
+    <input type="checkbox" id="sidebar-toggle">
 
-    <div id="pageContent" class="js-hidden">
-        <input type="checkbox" id="sidebar-toggle">
-
-        <div class="sidebar">
-            <div class="sidebar-header">
-                <h2>Tita Manager</h2>
-                <label for="sidebar-toggle" class="close-btn">✕</label>
-            </div>
-
-            <div class="sidebar-nav">
-                <a href="home.html" class="nav-link">🏠 Home</a>
-                <a href="profile.html" class="nav-link active">👤 Profile</a>
-                <a href="CTask.html" class="nav-link">➕ Create a Task</a>
-                <a href="games.html" class="nav-link">🎮 Games</a>
-                <a href="feedback.html" class="nav-link">💬 Give Feedback</a>
-                <a href="settings.html" class="nav-link">⚙️ Settings</a>
-                <a href="about.html" class="nav-link">ℹ️ About us</a>
-                <a href="#" class="nav-link logout">🚪 Logout</a>
-            </div>
-
-            <div class="sidebar-footer">
-                <p>Hello there!</p>
-                <p>Hope you're having a great day!</p>
-            </div>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>Tita Manager</h2>
+            <label for="sidebar-toggle" class="close-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></label>
         </div>
 
-        <div class="main-content">
-            <header class="header">
-                <div class="header-left">
-                    <label for="sidebar-toggle" class="menu-btn">☰ Menu</label>
-                    <h1>Tita Manager</h1>
-                </div>
-                <div class="header-right">
-                    <p>Profile</p>
-                    <p>View your info</p>
-                </div>
-            </header>
+        <div class="sidebar-nav">
+            <a href="home.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">home</span><span>Home</span></a>
+            <a href="profile.html" class="nav-link active"><span class="material-symbols-outlined icon-current" aria-hidden="true">account_circle</span><span>Profile</span></a>
+            <a href="games.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">sports_esports</span><span>Games</span></a>
+            <a href="CTask.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">edit_square</span><span>Create Task</span></a>
+            <a href="todo.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">task_alt</span><span>To-Do List</span></a>
+            <a href="notes.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">notes</span><span>Notes</span></a>
+            <a href="shop.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">storefront</span><span>Shop</span></a>
+            <a href="feedback.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">forum</span><span>Feedback</span></a>
+            <a href="settings.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">settings</span><span>Settings</span></a>
+            <a href="about.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">info</span><span>About</span></a>
+            <a href="admin.html" class="nav-link admin-only"><span class="material-symbols-outlined icon-current" aria-hidden="true">admin_panel_settings</span><span>Admin</span></a>
+            <a href="#" class="nav-link logout"><span class="material-symbols-outlined icon-current" aria-hidden="true">logout</span><span>Logout</span></a>
+        </div>
 
-            <main class="profile-container" id="profileMain">
-                <!-- Profile Banner -->
-                <section class="profile-banner">
-                    <div class="banner-background" id="bannerBackground"></div>
+        <div class="sidebar-footer">
+            <p>Hello there!</p>
+            <p>Hope you're having a great day!</p>
+        </div>
+    </div>
 
-                    <!-- Change banner button (opens color picker) -->
-                    <button id="changeBannerBtn" title="Change banner color">Change Banner</button>
-                    <input type="color" id="bannerColorPicker">
+    <div class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <label for="sidebar-toggle" class="menu-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">menu</span><span>Menu</span></label>
+                <h1>Tita Manager</h1>
+            </div>
+        <div class="header-right">
+            <p>Profile</p>
+            <button class="search-btn open-user-search" type="button">Search</button>
+        </div>
+    </header>
 
-                    <div class="profile-info">
-                        <div class="avatar-section">
-                            <div class="avatar-wrapper">
-                                <img src="Images/user.png" alt="Profile Avatar" class="avatar-image" id="profileImage">
-                                <div class="level-badge" id="levelBadge">1</div>
+        <main class="profile-container" id="profileMain">
+            <!-- Profile Banner -->
+            <section class="profile-banner glass" id="bannerBackground">
+                <div class="banner-overlay"></div>
+
+                <button id="changeBannerBtn" title="Change banner image" class="glass-btn">Change Banner</button>
+                <input type="file" id="bannerImageInput" accept="image/*" style="display:none;">
+
+                <div class="profile-info">
+                    <div class="avatar-section">
+                        <div class="avatar-wrapper glass-glow" data-border="4">
+                            <img src="Images/user.png" alt="Profile Avatar" class="avatar-image" id="profileImage">
+                            <div class="level-badge glow" id="levelBadge">1</div>
+                        </div>
+                        <button class="edit-avatar-btn glass-btn glow" id="editAvatarBtn"
+                            title="Change profile picture"><span class="material-symbols-outlined icon-current" aria-hidden="true">photo_camera</span></button>
+                        <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+                    </div>
+
+                    <div class="user-details">
+                        <h1 id="displayName">Name Holder</h1>
+
+                        <p class="user-title">
+                            <span id="titleValue">Newbie</span>
+                        </p>
+
+                        <div class="user-stats">
+                            <div class="stat glass-glow">
+                                <span class="stat-value" id="xpValue">0</span>
+                                <span class="stat-label">Total XP</span>
                             </div>
-                            <button class="edit-avatar-btn" id="editAvatarBtn"
-                                title="Change profile picture">📷</button>
-                            <input type="file" id="avatarInput" accept="image/*" style="visibility:hidden;">
+                            <div class="stat glass-glow">
+                                <span class="stat-value" id="tasksValue">0</span>
+                                <span class="stat-label">Tasks Done</span>
+                            </div>
+                            <div class="stat glass-glow">
+                                <span class="stat-value" id="achievementsValue">0</span>
+                                <span class="stat-label">Achievements</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Content -->
+                <div class="profile-content">
+                    <!-- Personal Info -->
+                    <section class="info-section glass">
+                    <h2><span class="material-symbols-outlined icon-heading" aria-hidden="true">person</span>Personal Information</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Name:</span>
+                            <span class="info-value" id="infoName">name holder</span>
                         </div>
 
-                        <div class="user-details">
-                            <h1 id="displayName">Name Holder</h1>
-
-                            <p class="user-title">
-                                <select id="titleSelect" aria-label="Title select">
-                                    <option value="Student">Student</option>
-                                    <option value="Developer">Developer</option>
-                                    <option value="Learner">Learner</option>
-                                    <option value="Other">Other</option>
+                        <div class="info-item">
+                            <span class="info-label">Email:</span>
+                            <span class="info-value">
+                                <input id="emailInput" type="email" class="glass-input" />
+                            </span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Gender:</span>
+                            <span class="info-value">
+                                <select id="genderSelect" class="glass-input">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Prefer Not to Say">Prefer Not to Say</option>
                                 </select>
-                            </p>
+                            </span>
+                        </div>
 
-                            <div class="user-stats">
-                                <div class="stat">
-                                    <span class="stat-value" id="xpValue">0</span>
-                                    <span class="stat-label">Total XP</span>
+                        <div class="info-item">
+                            <span class="info-label">Birthday:</span>
+                            <span class="info-value">
+                                <input id="birthdayInput" type="date" max="" class="glass-input" />
+                            </span>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Age:</span>
+                            <span class="info-value" id="ageValue">0</span>
+                        </div>
+                    </div>
+
+                    <div class="info-actions">
+                        <button id="saveInfoBtn" class="glass-btn glow">Edit</button>
+                    </div>
+                </section>
+
+                <!-- Statistics -->
+                <section class="info-section glass">
+                    <h2><span class="material-symbols-outlined icon-heading" aria-hidden="true">analytics</span>Statistics</h2>
+                    <div class="info-grid">
+                        <div class="info-item glass-glow">
+                            <span class="info-label">Total XP:</span>
+                            <span class="info-value" id="statXP">0</span>
+                        </div>
+                        <div class="info-item glass-glow">
+                            <span class="info-label">Task Done:</span>
+                            <span class="info-value" id="statTasks">0</span>
+                        </div>
+                        <div class="info-item glass-glow">
+                            <span class="info-label">Achievements:</span>
+                            <span class="info-value" id="statAchievements">0</span>
+                        </div>
+                        <div class="info-item glass-glow">
+                            <span class="info-label">Rank:</span>
+                            <span class="info-value" id="statRank">Unranked</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Progress -->
+                <section class="progress-section glass">
+                    <h2><span class="material-symbols-outlined icon-heading" aria-hidden="true">trending_up</span>Progress Overview</h2>
+                    <div class="progress-cards">
+                        <div class="progress-card glass-glow">
+                            <h3>Current Level</h3>
+                            <div class="level-progress">
+                                <div class="level-bar glass-bar">
+                                    <div class="level-fill" id="levelFill" style="width:0%"></div>
                                 </div>
-                                <div class="stat">
-                                    <span class="stat-value" id="tasksValue">0</span>
-                                    <span class="stat-label">Tasks Done</span>
-                                </div>
-                                <div class="stat">
-                                    <span class="stat-value" id="achievementsValue">0</span>
-                                    <span class="stat-label">Achievements</span>
-                                </div>
+                                <span class="level-text" id="levelText">Level 1 &#8226; 0/100 XP to next level</span>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <div class="profile-content">
-                    <section class="info-section">
-                        <h2>👤 Personal Information</h2>
-                        <div class="info-grid">
-                            <div class="info-item">
-                                <span class="info-label">Name:</span>
-                                <span class="info-value" id="infoName">name holder</span>
-                            </div>
+                <!-- Achievements -->
+                <section class="achievements-section glass">
+                    <h2><span class="material-symbols-outlined icon-heading" aria-hidden="true">military_tech</span>Achievements</h2>
+                    <div class="achievements-grid" id="achievementsGrid"></div>
 
-                            <div class="info-item">
-                                <span class="info-label">Email:</span>
-                                <span class="info-value">
-                                    <input id="emailInput" type="email" />
-                                </span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Gender:</span>
-                                <span class="info-value">
-                                    <select id="genderSelect">
-                                        <option value="Male">Male</option>
-                                        <option value="Female">Female</option>
-                                        <option value="Prefer Not to Say">Prefer Not to Say</option>
-                                    </select>
-                                </span>
-                            </div>
-
-                            <div class="info-item">
-                                <span class="info-label">Birthday:</span>
-                                <span class="info-value">
-                                    <input id="birthdayInput" type="date" max="" />
-                                </span>
-                            </div>
-
-                            <div class="info-item">
-                                <span class="info-label">Age:</span>
-                                <span class="info-value" id="ageValue">0</span>
-                            </div>
-                        </div>
-
-                        <div class="info-actions">
-                            <button id="saveInfoBtn">Edit</button>
-                        </div>
-                    </section>
-
-                    <!-- Container 2: Game Statistics -->
-                    <section class="info-section">
-                        <h2>📑 Statistics</h2>
-                        <div class="info-grid">
-                            <div class="info-item">
-                                <span class="info-label">Total XP:</span>
-                                <span class="info-value" id="statXP">0</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Task Done:</span>
-                                <span class="info-value" id="statTasks">0</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Achievements:</span>
-                                <span class="info-value" id="statAchievements">0</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Rank:</span>
-                                <span class="info-value" id="statRank">Unranked</span>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Progress Section -->
-                    <section class="progress-section">
-                        <h2>📈 Progress Overview</h2>
-                        <div class="progress-cards">
-                            <div class="progress-card">
-                                <h3>Current Level</h3>
-                                <div class="level-progress">
-                                    <div class="level-bar">
-                                        <div class="level-fill" id="levelFill" style="width:0%"></div>
-                                    </div>
-                                    <span class="level-text" id="levelText">Level 1 • 0/100 XP to next level</span>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Achievements Section -->
-                    <section class="achievements-section">
-                        <h2>🏆 Achievements</h2>
-                        <div class="achievements-grid" id="achievementsGrid">
-                        </div>
-
-                        <div class="see-more-wrapper">
-                            <button id="seeMoreBtn">See More</button>
-                        </div>
-                    </section>
-                </div>
-            </main>
-        </div>
-
-        <!-- Achievements modal -->
-        <div id="achModal" class="ach-modal" aria-hidden="true">
-            <div class="ach-modal-content">
-                <h2>All Achievements</h2>
-                <div id="allAchievementsList" class="all-ach-list"></div>
-                <div class="ach-modal-actions">
-                    <button id="closeAchModal" class="ach-close-btn">Close</button>
-                </div>
+                    <div class="see-more-wrapper">
+                        <button id="seeMoreBtn" class="glass-btn glow">See More</button>
+                    </div>
+                </section>
             </div>
-        </div>
-
-        <div class="overlay" id="pageOverlay"></div>
+        </main>
     </div>
 
+    <!-- Achievements modal -->
+    <div id="achModal" class="ach-modal glass" aria-hidden="true">
+        <div class="ach-modal-content glass-glow">
+            <h2><span class="material-symbols-outlined icon-heading" aria-hidden="true">military_tech</span>Achievements</h2>
+            <div id="allAchievementsList" class="all-ach-list"></div>
+            <div class="ach-modal-actions">
+                <button id="closeAchModal" class="ach-close-btn glass-btn glow">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-modal" id="userSearchModal" aria-hidden="true">
+        <div class="search-panel">
+            <div class="search-header">
+                <h3>Find User</h3>
+                <button class="search-close" id="closeUserSearch" type="button"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></button>
+            </div>
+            <input type="search" id="userSearchInput" placeholder="Search by username or email">
+            <div class="search-results" id="userSearchResults"></div>
+            <p class="search-empty" id="userSearchEmpty">Type at least 2 characters.</p>
+        </div>
+    </div>
+
+    <div class="avatar-action-modal" id="avatarActionModal" aria-hidden="true">
+        <div class="avatar-action-panel glass-glow">
+            <h3>Update Avatar</h3>
+            <p>What do you want to change?</p>
+            <div class="avatar-action-buttons">
+                <button class="glass-btn glow" id="changeAvatarBtn" type="button">Change Profile</button>
+                <button class="glass-btn" id="changeBorderBtn" type="button">Change Border</button>
+            </div>
+            <button class="avatar-action-cancel" id="cancelAvatarAction" type="button">Cancel</button>
+        </div>
+    </div>
+
+    <div class="border-select-modal" id="borderSelectModal" aria-hidden="true">
+        <div class="border-select-panel glass-glow">
+            <div class="border-select-header">
+                <h3>Your Borders</h3>
+                <button class="border-select-close" id="closeBorderSelect" type="button"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></button>
+            </div>
+            <div class="border-select-grid" id="borderSelectGrid"></div>
+            <p class="border-select-empty" id="borderSelectEmpty">You don't own any borders yet.</p>
+        </div>
+    </div>
+
+    <div class="overlay" id="pageOverlay"></div>
+
     <script type="module" src="js/profile.js"></script>
-
-    <script>
-        // fallback: if profile.js doesn't fire profileLoaded for some reason, reveal after 15s
-        // profile.js's hidePageUntilReady() will normally show the page and hide the loader
-        setTimeout(() => {
-            const loading = document.getElementById("loadingScreen");
-            const content = document.getElementById("pageContent");
-            if (loading && content && loading.style.display !== "none") {
-                loading.style.display = "none";
-                content.style.display = "block";
-                console.warn("Fallback: showing page after 15s.");
-            }
-        }, 15000);
-    </script>
     <script type="module" src="./js/theme.js"></script>
+    <script type="module" src="./js/sidebar-admin.js"></script>
     <script type="module" src="./js/auth-check.js"></script>
-
-
+    <script type="module" src="./js/user-search.js"></script>
 </body>
 
 </html>
+
+
+
+
+

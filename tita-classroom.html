@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tita Classroom - Tita Manager</title>
+  <meta name="description" content="Tita Classroom - Focused lessons, study spaces, and learning tools inside Tita Manager.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Styles/tita-classroom.css">
+  <link rel="stylesheet" href="Styles/sidebar.css">
+  <link rel="stylesheet" href="Styles/navbar.css">
+  <link rel="stylesheet" href="themes/theme.css">
+  <link rel="icon" type="image/png" href="Images/icon-logo.png">
+</head>
+
+<body data-classroom-state="has-classes">
+  <input type="checkbox" id="sidebar-toggle">
+
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>Tita Manager</h2>
+      <label for="sidebar-toggle" class="close-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></label>
+    </div>
+
+    <div class="sidebar-nav">
+      <a href="home.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">home</span><span>Home</span></a>
+      <a href="profile.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">account_circle</span><span>Profile</span></a>
+      <a href="games.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">sports_esports</span><span>Games</span></a>
+      <a href="CTask.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">edit_square</span><span>Create Task</span></a>
+      <a href="todo.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">task_alt</span><span>To-Do List</span></a>
+      <a href="notes.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">notes</span><span>Notes</span></a>
+      <a href="shop.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">storefront</span><span>Shop</span></a>
+      <a href="feedback.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">forum</span><span>Feedback</span></a>
+      <a href="settings.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">settings</span><span>Settings</span></a>
+      <a href="about.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">info</span><span>About</span></a>
+      <a href="admin.html" class="nav-link admin-only"><span class="material-symbols-outlined icon-current" aria-hidden="true">admin_panel_settings</span><span>Admin</span></a>
+      <a href="#" class="nav-link logout"><span class="material-symbols-outlined icon-current" aria-hidden="true">logout</span><span>Logout</span></a>
+    </div>
+
+    <div class="sidebar-footer">
+      <p>Welcome to the classroom.</p>
+      <p>Study steady, learn better.</p>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <header class="header">
+      <div class="header-left">
+        <label for="sidebar-toggle" class="menu-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">menu</span><span>Menu</span></label>
+        <h1>Tita Manager</h1>
+      </div>
+      <div class="header-right">
+        <p>Tita Classroom</p>
+        <button class="search-btn open-user-search" type="button">Search</button>
+      </div>
+    </header>
+
+    <main class="classroom-container">
+      <section class="classroom-header">
+        <div>
+          <h2>Tita Classroom</h2>
+          <p>Create or join classrooms and keep your learning spaces organized.</p>
+        </div>
+        <div class="header-actions">
+          <button class="primary-btn">Create Classroom</button>
+          <button class="ghost-btn">Join Classroom</button>
+        </div>
+      </section>
+
+      <section class="classroom-state state-empty">
+        <div class="classroom-grid">
+          <article class="classroom-card add-card">
+            <span class="card-plus"><span class="material-symbols-outlined" aria-hidden="true">add</span></span>
+            <p>Create classroom or join classroom</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="classroom-state state-has-classes">
+        <div class="classroom-grid">
+          <article class="classroom-card add-card">
+            <span class="card-plus"><span class="material-symbols-outlined" aria-hidden="true">add</span></span>
+            <p>Create classroom or join classroom</p>
+          </article>
+          <article class="classroom-card class-card">
+            <div class="class-title">Classroom #1</div>
+            <p>Study Focus Lab</p>
+          </article>
+          <article class="classroom-card class-card">
+            <div class="class-title">Classroom #2</div>
+            <p>Weekly Productivity</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="search-modal" id="userSearchModal" aria-hidden="true">
+    <div class="search-panel">
+      <div class="search-header">
+        <h3>Find User</h3>
+        <button class="search-close" id="closeUserSearch" type="button"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></button>
+      </div>
+      <input type="search" id="userSearchInput" placeholder="Search by username or email">
+      <div class="search-results" id="userSearchResults"></div>
+      <p class="search-empty" id="userSearchEmpty">Type at least 2 characters.</p>
+    </div>
+  </div>
+
+  <div class="overlay"></div>
+
+  <script type="module" src="./js/theme.js"></script>
+  <script type="module" src="./js/sidebar-admin.js"></script>
+  <script type="module" src="./js/auth-check.js"></script>
+  <script type="module" src="./js/user-search.js"></script>
+</body>
+
+</html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -10,51 +10,51 @@
   <link rel="stylesheet" href="Styles/Homes.css">
   <link rel="stylesheet" href="Styles/sidebar.css">
   <link rel="stylesheet" href="Styles/navbar.css">
+  <link rel="stylesheet" href="themes/theme.css">
   <link rel="icon" type="image/png" href="Images/icon-logo.png">
 </head>
 
 <body>
-  <!-- Loading Screen -->
-  <div id="loadingScreen">
-    <div class="loader"></div>
-    <p>Loading Home...</p>
-  </div>
+
 
   <input type="checkbox" id="sidebar-toggle">
 
   <div class="sidebar">
     <div class="sidebar-header">
       <h2>Tita Manager</h2>
-      <label for="sidebar-toggle" class="close-btn">✕</label>
+      <label for="sidebar-toggle" class="close-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></label>
     </div>
 
     <div class="sidebar-nav">
-      <a href="home.html" class="nav-link active">🏠 Home</a>
-      <a href="profile.html" class="nav-link">👤 Profile</a>
-      <a href="CTask.html" class="nav-link">➕ Create a Task</a>
-      <a href="games.html" class="nav-link">🎮 Games</a>
-      <a href="feedback.html" class="nav-link">💬 Give Feedback</a>
-      <a href="settings.html" class="nav-link">⚙️ Settings</a>
-      <a href="about.html" class="nav-link">ℹ️ About us</a>
-      <a href="#" class="nav-link logout">🚪 Logout</a>
+      <a href="home.html" class="nav-link active"><span class="material-symbols-outlined icon-current" aria-hidden="true">home</span><span>Home</span></a>
+      <a href="profile.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">account_circle</span><span>Profile</span></a>
+      <a href="games.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">sports_esports</span><span>Games</span></a>
+      <a href="CTask.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">edit_square</span><span>Create Task</span></a>
+      <a href="todo.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">task_alt</span><span>To-Do List</span></a>
+      <a href="notes.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">notes</span><span>Notes</span></a>
+      <a href="shop.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">storefront</span><span>Shop</span></a>
+      <a href="feedback.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">forum</span><span>Feedback</span></a>
+      <a href="settings.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">settings</span><span>Settings</span></a>
+      <a href="about.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">info</span><span>About</span></a>
+      <a href="admin.html" class="nav-link admin-only"><span class="material-symbols-outlined icon-current" aria-hidden="true">admin_panel_settings</span><span>Admin</span></a>
+      <a href="#" class="nav-link logout"><span class="material-symbols-outlined icon-current" aria-hidden="true">logout</span><span>Logout</span></a>
     </div>
 
     <div class="sidebar-footer">
-      <p>Hello there!</p>
-      <p>Hope you're having a great day!</p>
+      <p>Welcome back to Tita Manager.</p>
+      <p>Plan smart, stay consistent, finish strong.</p>
     </div>
   </div>
 
-  <!-- Main Content -->
-  <div id="pageContent" class="main-content" style="display: none;">
+  <div class="main-content">
     <header class="header">
       <div class="header-left">
-        <label for="sidebar-toggle" class="menu-btn">☰ Menu</label>
+        <label for="sidebar-toggle" class="menu-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">menu</span><span>Menu</span></label>
         <h1>Tita Manager</h1>
       </div>
       <div class="header-right">
-        <p>Profile</p>
-        <p>View your info</p>
+        <p>Home</p>
+        <button class="search-btn open-user-search" type="button">Search</button>
       </div>
     </header>
 
@@ -62,21 +62,25 @@
       <!-- Hero Section -->
       <section class="hero-section">
         <div class="hero-content">
-          <h1>Welcome to Tita Manager</h1>
-          <p>Your personal productivity companion for students and professionals</p>
+          <h1>Your Productivity Dashboard</h1>
+          <p>Track your progress, finish what matters, and turn daily consistency into long-term growth.</p>
           <div class="hero-stats">
             <div class="stat-item">
               <span class="stat-number">0</span>
-              <span class="stat-label">XP Points</span>
+              <span class="stat-label">Total XP</span>
             </div>
             <div class="stat-item">
               <span class="stat-number">0</span>
-              <span class="stat-label">Tasks Done</span>
+              <span class="stat-label">Tasks Completed</span>
             </div>
             <div class="stat-item">
               <span class="stat-number">0</span>
-              <span class="stat-label">Achievements</span>
+              <span class="stat-label">Achievements Unlocked</span>
             </div>
+          </div>
+          <div class="hero-cta">
+            <a href="CTask.html" class="hero-link primary">Create Your Next Task</a>
+            <a href="todo.html" class="hero-link secondary">Open To-Do Board</a>
           </div>
         </div>
       </section>
@@ -84,27 +88,84 @@
       <!-- Quick Actions Grid -->
       <section class="actions-grid">
         <div class="action-card">
-          <div class="card-icon">📝</div>
-          <h3>Create Task</h3>
-          <p>Start organizing your work efficiently</p>
-          <button class="action-btn"><a href="CTask.html"> Get Started</a></button>
+          <div class="card-icon material-symbols-outlined" aria-hidden="true">edit_square</div>
+          <h3>Plan New Task</h3>
+          <p>Add your next goal and set priorities before the day gets busy.</p>
+          <button class="action-btn"><a href="CTask.html">Create Now</a></button>
         </div>
 
         <div class="action-card">
-          <div class="card-icon">🎮</div>
-          <h3>Play Games</h3>
-          <p>Earn rewards while having fun</p>
-          <button class="action-btn"><a href="games.html"> Play Now</a></button>
+          <div class="card-icon material-symbols-outlined" aria-hidden="true">task_alt</div>
+          <h3>Manage To-Do List</h3>
+          <p>Review your current tasks and move them to done with proof.</p>
+          <button class="action-btn"><a href="todo.html">Open To-Do</a></button>
         </div>
 
         <div class="action-card">
-          <div class="card-icon">👤</div>
-          <h3>Profile</h3>
-          <p>View your progress and achievements</p>
-          <button class="action-btn"><a href="profile.html"> View Profile</a></button>
+          <div class="card-icon material-symbols-outlined" aria-hidden="true">sports_esports</div>
+          <h3>Play and Earn XP</h3>
+          <p>Challenge yourself in games and gain fair, trackable game XP.</p>
+          <button class="action-btn"><a href="games.html">Go to Games</a></button>
         </div>
       </section>
+
+      <section class="home-section">
+        <div class="section-head">
+          <h2>Why Tita Manager</h2>
+          <p>One workspace for planning, progress tracking, and rewards.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon material-symbols-outlined" aria-hidden="true">checklist_rtl</div>
+            <h3>Simple Task Flow</h3>
+            <p>Create, organize, and complete tasks with a clean workflow that stays easy to maintain.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon material-symbols-outlined" aria-hidden="true">trending_up</div>
+            <h3>Visible Progress</h3>
+            <p>Watch your XP, completed tasks, and achievements update as you stay productive.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon material-symbols-outlined" aria-hidden="true">emoji_events</div>
+            <h3>Motivation System</h3>
+            <p>Earn rewards from focused work and games without breaking your productivity momentum.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-section two-column">
+        <article class="info-panel">
+          <h2>Start in 3 Steps</h2>
+          <ol class="steps">
+            <li>Create a task with clear deadline and priority.</li>
+            <li>Track it in your To-Do list and submit proof when done.</li>
+            <li>Review profile progress and keep your streak going.</li>
+          </ol>
+          <a href="profile.html" class="inline-link">View your profile progress</a>
+        </article>
+        <article class="info-panel">
+          <h2>Explore More</h2>
+          <div class="mini-links">
+            <a href="notes.html"><span class="material-symbols-outlined icon-current" aria-hidden="true">notes</span><span>Notes for quick captures</span></a>
+            <a href="shop.html"><span class="material-symbols-outlined icon-current" aria-hidden="true">storefront</span><span>Shop for themes and frames</span></a>
+            <a href="feedback.html"><span class="material-symbols-outlined icon-current" aria-hidden="true">forum</span><span>Share feedback and suggestions</span></a>
+            <a href="about.html"><span class="material-symbols-outlined icon-current" aria-hidden="true">info</span><span>Learn more about the project</span></a>
+          </div>
+        </article>
+      </section>
     </main>
+  </div>
+
+  <div class="search-modal" id="userSearchModal" aria-hidden="true">
+      <div class="search-panel">
+        <div class="search-header">
+          <h3>Find User</h3>
+          <button class="search-close" id="closeUserSearch" type="button"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></button>
+        </div>
+      <input type="search" id="userSearchInput" placeholder="Search by username or email">
+      <div class="search-results" id="userSearchResults"></div>
+      <p class="search-empty" id="userSearchEmpty">Type at least 2 characters.</p>
+    </div>
   </div>
 
   <div class="overlay"></div>
@@ -112,29 +173,14 @@
   <!-- Scripts -->
   <script type="module" src="./js/theme.js"></script>
   <script type="module" src="./js/home.js"></script>
+  <script type="module" src="./js/sidebar-admin.js"></script>
   <script type="module" src="./js/auth-check.js"></script>
+  <script type="module" src="./js/user-search.js"></script>
 
-  <script>
-    // Wait for stats to load from home.js, then hide loading screen
-    document.addEventListener("homeDataLoaded", () => {
-      const loading = document.getElementById("loadingScreen");
-      const content = document.getElementById("pageContent");
-      if (loading && content) {
-        loading.style.display = "none";
-        content.style.display = "block";
-      }
-    });
-
-    // Fallback: show content after 15s if data didn't load
-    setTimeout(() => {
-      const loading = document.getElementById("loadingScreen");
-      const content = document.getElementById("pageContent");
-      if (loading && content && loading.style.display !== "none") {
-        loading.style.display = "none";
-        content.style.display = "block";
-        console.warn("Fallback: showing page after 15s.");
-      }
-    }, 15000);
-  </script>
 </body>
+
 </html>
+
+
+
+

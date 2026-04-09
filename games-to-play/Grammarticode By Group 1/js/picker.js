@@ -1,6 +1,8 @@
 // ===== Firebase Setup =====
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
 import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, where, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
+import "../../../js/themed-alert.js";
+import "../../../js/game-exp.js";
 
 // Firebase Config
 const firebaseConfig = {
@@ -913,6 +915,14 @@ async function endGame() {
         <button class="go-home-button" onclick="goHome()">Go Home</button>
     `;
     await saveResult(playerName, score);
+    if (window.tmAwardGameXp) {
+        const award = Math.max(10, Math.min(50, Math.round(score / 10)));
+        window.tmAwardGameXp({
+            gameId: "grammarticode",
+            amount: award,
+            dailyCap: 80
+        });
+    }
     loadLeaderboard(selectedLang, currentQuiz[0]?.difficulty || "easy");
 }
 

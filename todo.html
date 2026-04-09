@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List - TITA Manager</title>
+  <link rel="stylesheet" href="Styles/todo.css">
+  <link rel="stylesheet" href="Styles/sidebar.css">
+  <link rel="stylesheet" href="Styles/navbar.css">
+  <link rel="stylesheet" href="themes/theme.css">
+</head>
+
+<body>
+  <input type="checkbox" id="sidebar-toggle">
+
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>Tita Manager</h2>
+      <label for="sidebar-toggle" class="close-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></label>
+    </div>
+
+    <div class="sidebar-nav">
+      <a href="home.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">home</span><span>Home</span></a>
+      <a href="profile.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">account_circle</span><span>Profile</span></a>
+      <a href="games.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">sports_esports</span><span>Games</span></a>
+      <a href="CTask.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">edit_square</span><span>Create Task</span></a>
+      <a href="todo.html" class="nav-link active"><span class="material-symbols-outlined icon-current" aria-hidden="true">task_alt</span><span>To-Do List</span></a>
+      <a href="notes.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">notes</span><span>Notes</span></a>
+      <a href="shop.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">storefront</span><span>Shop</span></a>
+      <a href="feedback.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">forum</span><span>Feedback</span></a>
+      <a href="settings.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">settings</span><span>Settings</span></a>
+      <a href="about.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">info</span><span>About</span></a>
+      <a href="admin.html" class="nav-link admin-only"><span class="material-symbols-outlined icon-current" aria-hidden="true">admin_panel_settings</span><span>Admin</span></a>
+      <a href="#" class="nav-link logout"><span class="material-symbols-outlined icon-current" aria-hidden="true">logout</span><span>Logout</span></a>
+    </div>
+
+    <div class="sidebar-footer">
+      <p>Hello there!</p>
+      <p>Hope you're having a great day!</p>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <header class="header">
+      <div class="header-left">
+        <label for="sidebar-toggle" class="menu-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">menu</span><span>Menu</span></label>
+        <h1>Tita Manager</h1>
+      </div>
+      <div class="header-right">
+        <p>To-Do List</p>
+        <button class="search-btn open-user-search" type="button">Search</button>
+      </div>
+    </header>
+
+    <main class="todo-container">
+      <!-- Add Task Section -->
+      <section class="add-task-section">
+        <form class="add-task-form">
+          <input type="text" class="task-input" placeholder="Add a new task..." required>
+          <input type="date" class="due-date-input" required>
+          <select class="priority-select">
+            <option value="low">Low Priority</option>
+            <option value="medium" selected>Medium Priority</option>
+            <option value="high">High Priority</option>
+          </select>
+          <button type="submit" class="add-task-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">add</span><span>Add Task</span></button>
+        </form>
+      </section>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-tab active">All <span class="count">0</span></button>
+      </div>
+
+      <!-- Tasks List -->
+      <div class="tasks-list"></div>
+
+      <!-- Progress Section -->
+      <section class="progress-section">
+        <div class="progress-header">
+          <h3>Today's Progress</h3>
+          <span>0 of 0 tasks completed</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="search-modal" id="userSearchModal" aria-hidden="true">
+        <div class="search-panel">
+          <div class="search-header">
+            <h3>Find User</h3>
+          <button class="search-close" id="closeUserSearch" type="button"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></button>
+          </div>
+        <input type="search" id="userSearchInput" placeholder="Search by username or email">
+        <div class="search-results" id="userSearchResults"></div>
+        <p class="search-empty" id="userSearchEmpty">Type at least 2 characters.</p>
+      </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <script type="module" src="js/todo.js"></script>
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/firebase.js"></script>
+    <script type="module" src="./js/sidebar-admin.js"></script>
+    <script type="module" src="./js/user-search.js"></script>
+</body>
+</html>
+
+
+
+

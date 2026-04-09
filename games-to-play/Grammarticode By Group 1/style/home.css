@@ -30,7 +30,7 @@ body::before {
     animation: glowPulse 6s ease-in-out infinite;
 }
 
-/* Main Container */
+
 .game-container {
     display: flex;
     flex-direction: column;
@@ -42,7 +42,7 @@ body::before {
     z-index: 2;
 }
 
-/* Hero Section */
+
 .hero-section {
     text-align: center;
     margin-bottom: 3rem;
@@ -78,7 +78,7 @@ body::before {
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-/* Button Container */
+
 .button-container {
     display: flex;
     flex-direction: column;
@@ -86,7 +86,7 @@ body::before {
     align-items: center;
 }
 
-/* Game Buttons */
+
 .game-button {
     position: relative;
     padding: 1.25rem 3rem;
@@ -171,7 +171,7 @@ a{
 }
 
 
-/* Animations */
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -245,7 +245,7 @@ a{
 }
 
 
-/* Responsive Design */
+
 @media (max-width: 768px) {
     .game-container {
         padding: 1rem;

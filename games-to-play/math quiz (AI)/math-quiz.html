@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Big Math Quiz Game</title>
+<script type="module" src="../../js/themed-alert.js"></script>
+<script type="module" src="../../js/game-exp.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Arial Rounded MT Bold', sans-serif; }
   body {
@@ -87,13 +89,26 @@
 let num1, num2, correctAnswer, score = 0;
 
 function newQuestion() {
-  const operators = ['+', '-', '×'];
+  const operators = ['+', '-', '×', '÷'];
   const op = operators[Math.floor(Math.random() * operators.length)];
-  num1 = Math.floor(Math.random() * 20) + 1;
-  num2 = Math.floor(Math.random() * 20) + 1;
+  const tier = Math.min(4, Math.floor(score / 6));
+  const max = [12, 20, 40, 80, 120][tier];
+  num1 = Math.floor(Math.random() * max) + 1;
+  num2 = Math.floor(Math.random() * max) + 1;
+
   if (op === '+') correctAnswer = num1 + num2;
-  if (op === '-') correctAnswer = num1 - num2;
+  if (op === '-') {
+    if (num2 > num1) [num1, num2] = [num2, num1];
+    correctAnswer = num1 - num2;
+  }
   if (op === '×') correctAnswer = num1 * num2;
+  if (op === '÷') {
+    const divisor = Math.floor(Math.random() * (Math.max(5, tier * 5))) + 2;
+    const quotient = Math.floor(Math.random() * (Math.max(8, tier * 8))) + 2;
+    num1 = divisor * quotient;
+    num2 = divisor;
+    correctAnswer = quotient;
+  }
 
   document.getElementById('question').textContent = `${num1} ${op} ${num2} = ?`;
   document.getElementById('answer').value = '';
@@ -110,6 +125,13 @@ function checkAnswer() {
   
   if (userAnswer === correctAnswer) {
     score++;
+    if (window.tmAwardGameXp) {
+      window.tmAwardGameXp({
+        gameId: "math-quiz",
+        amount: 2,
+        dailyCap: 60
+      });
+    }
     result.style.color = '#00ff88';
     result.textContent = '✅ Correct!';
   } else {

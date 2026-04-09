@@ -1,213 +1,291 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shop - Tita Manager</title>
-    <meta name="description" content="Shop for productivity tools and rewards with Tita Manager">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="Styles/shop.css">
-    <link rel="stylesheet" href="Styles/sidebar.css">
-    <link rel="stylesheet" href="Styles/navbar.css">
-    <link rel="icon" type="image/png" href="Images/icon-logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - TITA Manager</title>
+  <link rel="stylesheet" href="Styles/shop.css">
+  <link rel="stylesheet" href="Styles/sidebar.css">
+  <link rel="stylesheet" href="Styles/navbar.css">
+  <link rel="stylesheet" href="themes/theme.css">
 </head>
-<body>
-    <input type="checkbox" id="sidebar-toggle">
 
-    <div class="sidebar">
-        <div class="sidebar-header">
-            <h2>Tita Manager</h2>
-            <label for="sidebar-toggle" class="close-btn">✕</label>
-        </div>
-        
-        <nav class="sidebar-nav">
-            <a href="home.html" class="nav-link">🏠 Home</a>
-            <a href="profile.html" class="nav-link">👤 Profile</a>
-            <a href="CTask.html" class="nav-link">➕ Create a Task</a>
-            <a href="shop.html" class="nav-link active">🛍️ Shop</a>
-            <a href="games.html" class="nav-link">🎮 Games</a>
-            <a href="feedback.html" class="nav-link">💬 Give Feedback</a>
-            <a href="settings.html" class="nav-link">⚙️ Settings</a>
-            <a href="about.html" class="nav-link">ℹ️ About us</a>
-            <a href="help.html" class="nav-link">❓ Help & Support</a>
-            <a href="log-in.html" class="nav-link logout">🚪 Logout</a>
-        </nav>
-        
-        <div class="sidebar-footer">
-            <p>Hi, I'm Garde</p>
-            <p>Welcome back!</p>
-        </div>
+<body>
+  <input type="checkbox" id="sidebar-toggle">
+
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>Tita Manager</h2>
+      <label for="sidebar-toggle" class="close-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></label>
     </div>
 
-    <div class="main-content">
-        <header class="header">
-            <div class="header-left">
-                <label for="sidebar-toggle" class="menu-btn">☰ Menu</label>
-                <h1>Tita Manager</h1>
+    <div class="sidebar-nav">
+      <a href="home.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">home</span><span>Home</span></a>
+      <a href="profile.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">account_circle</span><span>Profile</span></a>
+      <a href="games.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">sports_esports</span><span>Games</span></a>
+      <a href="CTask.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">edit_square</span><span>Create Task</span></a>
+      <a href="todo.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">task_alt</span><span>To-Do List</span></a>
+      <a href="notes.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">notes</span><span>Notes</span></a>
+      <a href="shop.html" class="nav-link active"><span class="material-symbols-outlined icon-current" aria-hidden="true">storefront</span><span>Shop</span></a>
+      <a href="feedback.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">forum</span><span>Feedback</span></a>
+      <a href="settings.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">settings</span><span>Settings</span></a>
+      <a href="about.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">info</span><span>About</span></a>
+      <a href="admin.html" class="nav-link admin-only"><span class="material-symbols-outlined icon-current" aria-hidden="true">admin_panel_settings</span><span>Admin</span></a>
+      <a href="#" class="nav-link logout"><span class="material-symbols-outlined icon-current" aria-hidden="true">logout</span><span>Logout</span></a>
+    </div>
+
+    <div class="sidebar-footer">
+      <p>Hello there</p>
+      <p>Hope you're having a great day!</p>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <header class="header">
+      <div class="header-left">
+        <label for="sidebar-toggle" class="menu-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">menu</span><span>Menu</span></label>
+        <h1>Tita Manager</h1>
+      </div>
+      <div class="header-right">
+        <p>Shop</p>
+        <button class="search-btn open-user-search" type="button">Search</button>
+      </div>
+    </header>
+
+    <main class="shop-container">
+
+      <div class="shop-categories">
+        <button class="category-btn active" data-filter="all">All Items</button>
+        <button class="category-btn" data-filter="theme">Themes</button>
+        <button class="category-btn" data-filter="border">Borders</button>
+      </div>
+
+      <div class="products-grid">
+
+        <div class="product-card" data-category="theme" data-theme-key="ember">
+          <div class="product-image theme-preview theme-red" aria-label="Red Theme Palette Preview">
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+          </div>
+          <div class="product-info">
+            <h3>Ember Theme</h3>
+            <p>Bold Ember interface for high energy productivity.</p>
+            <div class="product-footer">
+              <span class="product-price"><span class="material-symbols-outlined exp-icon icon-filled" aria-hidden="true">stars</span><span>1500 EXP</span></span>
+              <button class="buy-btn">Buy Now</button>
             </div>
-            <div class="header-right">
-                <p>Reward Shop</p>
-                <p>Spend your XP</p>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="theme" data-theme-key="olive">
+          <div class="product-image theme-preview theme-green" aria-label="Green Theme Palette Preview">
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+          </div>
+          <div class="product-info">
+            <h3>Olive Theme</h3>
+            <p>Fresh Olive layout inspired by nature focus.</p>
+            <div class="product-footer">
+              <span class="product-price"><span class="material-symbols-outlined exp-icon icon-filled" aria-hidden="true">stars</span><span>1500 EXP</span></span>
+              <button class="buy-btn">Buy Now</button>
             </div>
-        </header>
+          </div>
+        </div>
 
-        <main class="shop-content">
-            <!-- Currency Display -->
-            <div class="currency-wallet">
-                <div class="wallet-card">
-                    <div class="currency-item">
-                        <span class="currency-icon">⚡</span>
-                        <div class="currency-info">
-                            <h3>890</h3>
-                            <p>XP Points</p>
-                        </div>
-                    </div>
-                    <div class="currency-item">
-                        <span class="currency-icon">💎</span>
-                        <div class="currency-info">
-                            <h3>25</h3>
-                            <p>Gems</p>
-                        </div>
-                    </div>
-                    <div class="currency-item">
-                        <span class="currency-icon">🏆</span>
-                        <div class="currency-info">
-                            <h3>12</h3>
-                            <p>Achievements</p>
-                        </div>
-                    </div>
-                </div>
+        <div class="product-card" data-category="theme" data-theme-key="pink">
+          <div class="product-image theme-preview theme-pink" aria-label="Pink Theme Palette Preview">
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+          </div>
+          <div class="product-info">
+            <h3>Pink Theme</h3>
+            <p>Soft pink tones for a calm and cozy vibe.</p>
+            <div class="product-footer">
+              <span class="product-price"><span class="material-symbols-outlined exp-icon icon-filled" aria-hidden="true">stars</span><span>1500 EXP</span></span>
+              <button class="buy-btn">Buy Now</button>
             </div>
+          </div>
+        </div>
 
-            <!-- Shop Categories -->
-            
-
-            <!-- Featured Products Carousel -->
-            
-
-            <!-- Product Grid -->
-            <div class="products-marketplace">
-                <h2>🛒 Marketplace</h2>
-                <div class="products-grid">
-                    <div class="product-card">
-                        <div class="product-image">
-                            <div class="product-icon">🎯</div>
-                        </div>
-                        <div class="product-details">
-                            <h3>Focus Timer</h3>
-                            <p>Pomodoro technique timer</p>
-                            <div class="product-footer">
-                                <span class="price">50 XP</span>
-                                <button class="quick-buy">Buy</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="product-card">
-                        <div class="product-image">
-                            <div class="product-icon">📈</div>
-                        </div>
-                        <div class="product-details">
-                            <h3>Progress Tracker</h3>
-                            <p>Advanced progress visualization</p>
-                            <div class="product-footer">
-                                <span class="price">120 XP</span>
-                                <button class="quick-buy">Buy</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="product-card">
-                        <div class="product-image">
-                            <div class="product-icon">🎨</div>
-                        </div>
-                        <div class="product-details">
-                            <h3>Custom Themes</h3>
-                            <p>Personalize your workspace</p>
-                            <div class="product-footer">
-                                <span class="price">80 XP</span>
-                                <button class="quick-buy">Buy</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="product-card">
-                        <div class="product-image">
-                            <div class="product-icon">⚡</div>
-                        </div>
-                        <div class="product-details">
-                            <h3>Quick Actions</h3>
-                            <p>Shortcuts for common tasks</p>
-                            <div class="product-footer">
-                                <span class="price">90 XP</span>
-                                <button class="quick-buy">Buy</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="product-card">
-                        <div class="product-image">
-                            <div class="product-icon">🏆</div>
-                        </div>
-                        <div class="product-details">
-                            <h3>Achievement Badges</h3>
-                            <p>Exclusive badge collection</p>
-                            <div class="product-footer">
-                                <span class="price">5 💎</span>
-                                <button class="quick-buy">Buy</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="product-card">
-                        <div class="product-image">
-                            <div class="product-icon">🔊</div>
-                        </div>
-                        <div class="product-details">
-                            <h3>Sound Packs</h3>
-                            <p>Custom notification sounds</p>
-                            <div class="product-footer">
-                                <span class="price">60 XP</span>
-                                <button class="quick-buy">Buy</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="product-card">
-                        <div class="product-image">
-                            <div class="product-icon">📱</div>
-                        </div>
-                        <div class="product-details">
-                            <h3>Mobile Sync</h3>
-                            <p>Cross-device synchronization</p>
-                            <div class="product-footer">
-                                <span class="price">250 XP</span>
-                                <button class="quick-buy">Buy</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="product-card">
-                        <div class="product-image">
-                            <div class="product-icon">🤖</div>
-                        </div>
-                        <div class="product-details">
-                            <h3>AI Assistant</h3>
-                            <p>Smart task suggestions</p>
-                            <div class="product-footer">
-                                <span class="price">500 XP</span>
-                                <button class="quick-buy">Buy</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <div class="product-card" data-category="theme" data-theme-key="aurora">
+          <div class="product-image theme-preview theme-purple" aria-label="Purple Theme Palette Preview">
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+          </div>
+          <div class="product-info">
+            <h3>Aurora Theme</h3>
+            <p>Vivid aurora glow for a premium dashboard look.</p>
+            <div class="product-footer">
+              <span class="product-price"><span class="material-symbols-outlined exp-icon icon-filled" aria-hidden="true">stars</span><span>1500 EXP</span></span>
+              <button class="buy-btn">Buy Now</button>
             </div>
+          </div>
+        </div>
 
-            <!-- Recent Purchases -->
-            
-        </main>
+        <div class="product-card" data-category="theme" data-theme-key="light">
+          <div class="product-image theme-preview theme-white" aria-label="White Theme Palette Preview">
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+            <div class="palette-swatch"></div>
+          </div>
+          <div class="product-info">
+            <h3>White Theme</h3>
+            <p>Minimal clean white layout for distraction free work.</p>
+            <div class="product-footer">
+              <span class="product-price"><span class="material-symbols-outlined exp-icon icon-filled" aria-hidden="true">stars</span><span>1500 EXP</span></span>
+              <button class="buy-btn">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="border" data-border-key="1">
+          <div class="product-image">
+            <img src="borders/border1.png" alt="Border 1">
+          </div>
+          <div class="product-info">
+            <h3>Twilight Laurel</h3>
+            <p>Classic clean border with a crisp finish.</p>
+            <div class="product-footer">
+              <span class="product-price"><span class="material-symbols-outlined exp-icon icon-filled" aria-hidden="true">stars</span><span>500 EXP</span></span>
+              <button class="buy-btn">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="border" data-border-key="2">
+          <div class="product-image">
+            <img src="borders/border2.png" alt="Border 2">
+          </div>
+          <div class="product-info">
+            <h3>Ember Phoenix</h3>
+            <p>Warm glow border for a standout profile look.</p>
+            <div class="product-footer">
+              <span class="product-price"><span class="material-symbols-outlined exp-icon icon-filled" aria-hidden="true">stars</span><span>500 EXP</span></span>
+              <button class="buy-btn">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="border" data-border-key="3">
+          <div class="product-image">
+            <img src="borders/border3.png" alt="Border 3">
+          </div>
+          <div class="product-info">
+            <h3>Celestial Aegis</h3>
+            <p>Bright crystal-style edge with subtle highlights.</p>
+            <div class="product-footer">
+              <span class="product-price"><span class="material-symbols-outlined exp-icon icon-filled" aria-hidden="true">stars</span><span>1000 EXP</span></span>
+              <button class="buy-btn">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="border" data-border-key="4">
+          <div class="product-image">
+            <img src="borders/border4.png" alt="Border 4">
+          </div>
+          <div class="product-info">
+            <h3>Crimson Crest</h3>
+            <p>Bold accent border with a dynamic vibe.</p>
+            <div class="product-footer">
+              <span class="product-price"><span class="material-symbols-outlined exp-icon icon-filled" aria-hidden="true">stars</span><span>1000 EXP</span></span>
+              <button class="buy-btn">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="border" data-border-key="5">
+          <div class="product-image">
+            <img src="borders/border5.png" alt="Border 5">
+          </div>
+          <div class="product-info">
+            <h3>Obsidian Halo</h3>
+            <p>Premium border with a polished finish.</p>
+            <div class="product-footer">
+              <span class="product-price"><span class="material-symbols-outlined exp-icon icon-filled" aria-hidden="true">stars</span><span>2000 EXP</span></span>
+              <button class="buy-btn">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <div class="search-modal" id="userSearchModal" aria-hidden="true">
+      <div class="search-panel">
+        <div class="search-header">
+          <h3>Find User</h3>
+          <button class="search-close" id="closeUserSearch" type="button"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></button>
+        </div>
+        <input type="search" id="userSearchInput" placeholder="Search by username or email">
+        <div class="search-results" id="userSearchResults"></div>
+        <p class="search-empty" id="userSearchEmpty">Type at least 2 characters.</p>
+      </div>
+    </div>
+
+    <div class="purchase-modal" id="purchaseModal">
+      <div class="modal-content">
+        <h3>Confirm Purchase</h3>
+        <p id="purchaseText">Are you sure you want to buy this theme?</p>
+        <div class="modal-buttons">
+          <button class="modal-btn confirm" id="confirmPurchaseBtn">Yes, buy it</button>
+          <button class="modal-btn cancel" id="cancelPurchaseBtn">Cancel</button>
+        </div>
+      </div>
     </div>
 
     <div class="overlay"></div>
+  </div>
+
+  <!-- CATEGORY FILTER SCRIPT -->
+  <script>
+    const buttons = document.querySelectorAll('.category-btn');
+    const products = document.querySelectorAll('.product-card');
+
+    function applyFilter(filter) {
+      const normalized = filter || 'all';
+      buttons.forEach(btn => btn.classList.remove('active'));
+      const activeBtn = Array.from(buttons).find(btn => btn.getAttribute('data-filter') === normalized);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      products.forEach(product => {
+        if (normalized === 'all' || product.getAttribute('data-category') === normalized) {
+          product.style.display = "block";
+        } else {
+          product.style.display = "none";
+        }
+      });
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.getAttribute('data-filter');
+        applyFilter(filter);
+      });
+    });
+
+    const initialFilter = window.location.hash.replace("#", "");
+    if (initialFilter === "theme" || initialFilter === "border") {
+      applyFilter(initialFilter);
+    }
+  </script>
+  <script type="module" src="js/theme.js"></script>
+
+  <script type="module" src="./js/sidebar-admin.js"></script>
+  <script type="module" src="./js/user-search.js"></script>
+  <script type="module" src="./js/shop.js"></script>
 </body>
 </html>
+
+
+
+

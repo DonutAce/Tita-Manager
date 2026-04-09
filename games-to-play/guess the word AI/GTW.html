@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script type="module" src="../../js/themed-alert.js"></script>
+<script type="module" src="../../js/game-exp.js"></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Hangman — Guess the Word</title>
@@ -155,27 +157,67 @@
       { word: "DOLPHIN", clue: "Smart marine mammal" },
       { word: "GIRAFFE", clue: "Tallest land animal" },
       { word: "HUMMINGBIRD", clue: "Tiny bird that hovers" },
-      { word: "CROCODILE", clue: "Large reptile found in rivers" }
+      { word: "CROCODILE", clue: "Large reptile found in rivers" },
+      { word: "OCTOPUS", clue: "Sea creature with eight arms" },
+      { word: "LEOPARD", clue: "Spotted big cat" },
+      { word: "PORCUPINE", clue: "Rodent with sharp quills" },
+      { word: "RACCOON", clue: "Masked nocturnal animal" },
+      { word: "FLAMINGO", clue: "Pink wading bird" },
+      { word: "CHAMELEON", clue: "Lizard that changes color" },
+      { word: "GORILLA", clue: "Largest primate" },
+      { word: "PLATYPUS", clue: "Egg-laying mammal" },
+      { word: "MEERKAT", clue: "Small desert mongoose" },
+      { word: "JAGUAR", clue: "Powerful spotted big cat" },
+      { word: "PENGUIN", clue: "Flightless bird from cold regions" },
+      { word: "WALRUS", clue: "Arctic animal with tusks" }
     ],
     science: [
       { word: "GRAVITY", clue: "Force that pulls objects down" },
       { word: "PHOTOSYNTHESIS", clue: "How plants make food" },
       { word: "ATOM", clue: "Smallest unit of an element" },
       { word: "DNA", clue: "Genetic material" },
-      { word: "PLANET", clue: "Orbits a star" }
+      { word: "PLANET", clue: "Orbits a star" },
+      { word: "MOMENTUM", clue: "Mass in motion" },
+      { word: "VOLTAGE", clue: "Electric potential difference" },
+      { word: "ELECTRON", clue: "Negatively charged particle" },
+      { word: "NEUTRON", clue: "Neutral particle in the nucleus" },
+      { word: "PROTON", clue: "Positively charged particle" },
+      { word: "GALAXY", clue: "Huge system of stars" },
+      { word: "ECOSYSTEM", clue: "Living things and their environment" },
+      { word: "MAGNETISM", clue: "Force from magnets" },
+      { word: "THERMOMETER", clue: "Measures temperature" },
+      { word: "MICROSCOPE", clue: "Tool to see tiny things" },
+      { word: "EVOLUTION", clue: "How species change over time" }
     ],
     geography: [
       { word: "EVEREST", clue: "Tallest mountain on Earth (common name)" },
       { word: "NILE", clue: "Longest river in Africa" },
       { word: "SAHARA", clue: "Largest hot desert" },
       { word: "ARCHIPELAGO", clue: "Chain of islands" },
-      { word: "PENINSULA", clue: "Land surrounded by water on 3 sides" }
+      { word: "PENINSULA", clue: "Land surrounded by water on 3 sides" },
+      { word: "ALPS", clue: "Mountain range in Europe" },
+      { word: "DELTA", clue: "River mouth deposit" },
+      { word: "TAIGA", clue: "Northern forest biome" },
+      { word: "TUNDRA", clue: "Cold treeless biome" },
+      { word: "GULF", clue: "Large sea inlet" },
+      { word: "ISTHMUS", clue: "Narrow land bridge" },
+      { word: "PLATEAU", clue: "High flat land" },
+      { word: "FJORD", clue: "Deep narrow sea inlet" },
+      { word: "CANAL", clue: "Man-made waterway" }
     ],
     people: [
       { word: "EINSTEIN", clue: "Developed theory of relativity" },
       { word: "DA VINCI", clue: "Painter of the Mona Lisa (two words allowed)" },
       { word: "GALILEO", clue: "Used a telescope to study the skies" },
-      { word: "MARIE CURIE", clue: "Pioneer in radioactivity (two words)" }
+      { word: "MARIE CURIE", clue: "Pioneer in radioactivity (two words)" },
+      { word: "NEWTON", clue: "Laws of motion and gravity" },
+      { word: "TESLA", clue: "Pioneer of AC electricity" },
+      { word: "DARWIN", clue: "Proposed natural selection" },
+      { word: "FRIDA KAHLO", clue: "Mexican painter known for self-portraits" },
+      { word: "ADA LOVELACE", clue: "Early computer programming pioneer" },
+      { word: "MANDELA", clue: "Led South Africa against apartheid" },
+      { word: "CLEOPATRA", clue: "Last active ruler of Ptolemaic Egypt" },
+      { word: "MARTIN LUTHER KING", clue: "Leader of the U.S. civil rights movement" }
     ]
   };
 
@@ -226,10 +268,35 @@
     keyboardDiv.appendChild(spaceKey);
   }
 
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  const wordPools = {};
+
+  function getPool(category) {
+    if (!wordPools[category]) {
+      wordPools[category] = {
+        order: shuffleArray([...WORDS[category]]),
+        index: 0
+      };
+    }
+    if (wordPools[category].index >= wordPools[category].order.length) {
+      wordPools[category].order = shuffleArray([...WORDS[category]]);
+      wordPools[category].index = 0;
+    }
+    return wordPools[category];
+  }
+
   function chooseWord(){
     const cat = categorySelect.value;
-    const list = WORDS[cat];
-    const pick = list[Math.floor(Math.random() * list.length)];
+    const pool = getPool(cat);
+    const pick = pool.order[pool.index];
+    pool.index += 1;
     return { raw: pick.word.toUpperCase(), clue: pick.clue };
   }
 
@@ -356,12 +423,26 @@
     if (!displayed.includes('_')){
       // win
       score += 20;
+      if (window.tmAwardGameXp) {
+        window.tmAwardGameXp({
+          gameId: "guess-the-word",
+          amount: 12,
+          dailyCap: 60
+        });
+      }
       showModal(true, `You guessed it! The word was: <strong>${currentWord}</strong>`, () => {
         if (score > best){ best = score; localStorage.setItem('hangmanBest', best); bestEl.textContent = best; }
         startNew();
       });
     } else if (lives <= 0){
       // lost
+      if (window.tmAwardGameXp) {
+        window.tmAwardGameXp({
+          gameId: "guess-the-word",
+          amount: 4,
+          dailyCap: 60
+        });
+      }
       showModal(false, `You ran out of lives. The word was: <strong>${currentWord}</strong>`, () => {
         if (score > best){ best = score; localStorage.setItem('hangmanBest', best); bestEl.textContent = best; }
         startNew();
@@ -408,6 +489,11 @@
 
   // attach UI events
   newBtn.addEventListener('click', startNew);
+  categorySelect.addEventListener('change', () => {
+    const cat = categorySelect.value;
+    wordPools[cat] = { order: shuffleArray([...WORDS[cat]]), index: 0 };
+    startNew();
+  });
   categorySelect.addEventListener('change', startNew);
   hintBtn.addEventListener('click', () => {
     if (hintsUsed >= 3) {

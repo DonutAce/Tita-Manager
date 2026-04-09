@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="Styles/feedback.css">
   <link rel="stylesheet" href="Styles/sidebar.css">
   <link rel="stylesheet" href="Styles/navbar.css">
+  <link rel="stylesheet" href="themes/theme.css">
   <link rel="icon" type="image/png" href="Images/icon-logo.png">
   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
   <script>
@@ -19,216 +20,237 @@
 </head>
 
 <body>
-  <div id="loadingScreen">
-    <div class="spinner"></div>
-    <p>Loading Feedback...</p>
+
+<input type="checkbox" id="sidebar-toggle">
+
+<div class="sidebar">
+  <div class="sidebar-header">
+    <h2>Tita Manager</h2>
+    <label for="sidebar-toggle" class="close-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></label>
   </div>
 
-  <input type="checkbox" id="sidebar-toggle">
-
-  <div class="sidebar">
-    <div class="sidebar-header">
-      <h2>Tita Manager</h2>
-      <label for="sidebar-toggle" class="close-btn">✕</label>
-    </div>
-
-    <div class="sidebar-nav">
-      <a href="home.html" class="nav-link">🏠 Home</a>
-      <a href="profile.html" class="nav-link">👤 Profile</a>
-      <a href="CTask.html" class="nav-link">➕ Create a Task</a>
-      <a href="games.html" class="nav-link">🎮 Games</a>
-      <a href="feedback.html" class="nav-link active">💬 Give Feedback</a>
-      <a href="settings.html" class="nav-link">⚙️ Settings</a>
-      <a href="about.html" class="nav-link">ℹ️ About us</a>
-      <a href="#" class="nav-link logout">🚪 Logout</a>
-    </div>
-
-    <div class="sidebar-footer">
-      <p>Hello there!</p>
-      <p>Hope you're having a great day!</p>
-    </div>
+  <div class="sidebar-nav">
+    <a href="home.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">home</span><span>Home</span></a>
+    <a href="profile.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">account_circle</span><span>Profile</span></a>
+    <a href="games.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">sports_esports</span><span>Games</span></a>
+    <a href="CTask.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">edit_square</span><span>Create Task</span></a>
+    <a href="todo.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">task_alt</span><span>To-Do List</span></a>
+    <a href="notes.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">notes</span><span>Notes</span></a>
+    <a href="shop.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">storefront</span><span>Shop</span></a>
+    <a href="feedback.html" class="nav-link active"><span class="material-symbols-outlined icon-current" aria-hidden="true">forum</span><span>Feedback</span></a>
+    <a href="settings.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">settings</span><span>Settings</span></a>
+    <a href="about.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">info</span><span>About</span></a>
+    <a href="admin.html" class="nav-link admin-only"><span class="material-symbols-outlined icon-current" aria-hidden="true">admin_panel_settings</span><span>Admin</span></a>
+    <a href="#" class="nav-link logout"><span class="material-symbols-outlined icon-current" aria-hidden="true">logout</span><span>Logout</span></a>
   </div>
 
-  <div class="main-content">
-    <header class="header">
-      <div class="header-left">
-        <label for="sidebar-toggle" class="menu-btn">☰ Menu</label>
-        <h1>Tita Manager</h1>
-      </div>
-      <div class="header-right">
-        <p>Give Feedback</p>
-        <p>Help us improve</p>
-      </div>
-    </header>
+  <div class="sidebar-footer">
+    <p>Hello there!</p>
+    <p>Hope you're having a great day!</p>
+  </div>
+</div>
 
-    <main class="feedback-content">
-      <div class="feedback">
-        <div class="feedback-background">
-          <div class="floating-emoji">💭</div>
-          <div class="floating-emoji">💡</div>
-          <div class="floating-emoji">⭐</div>
-          <div class="floating-emoji">🚀</div>
+<div class="main-content">
+  <header class="header">
+    <div class="header-left">
+      <label for="sidebar-toggle" class="menu-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">menu</span><span>Menu</span></label>
+      <h1>Tita Manager</h1>
+    </div>
+    <div class="header-right">
+      <p>Share Your Feedback</p>
+      <button class="search-btn open-user-search" type="button">Search</button>
+    </div>
+  </header>
+
+  <main class="feedback-content">
+    <div class="feedback">
+      <div class="feedback-background">
+        <div class="floating-emoji material-symbols-outlined" aria-hidden="true">rocket_launch</div>
+        <div class="floating-emoji material-symbols-outlined" aria-hidden="true">rocket_launch</div>
+        <div class="floating-emoji material-symbols-outlined" aria-hidden="true">rocket_launch</div>
+        <div class="floating-emoji material-symbols-outlined" aria-hidden="true">rocket_launch</div>
+      </div>
+      <div class="feedback-content-inner">
+        <div class="feedback-avatar">
+          <div class="avatar-ring"></div>
+          <span class="material-symbols-outlined" aria-hidden="true">forum</span>
         </div>
-        <div class="feedback-content-inner">
-          <div class="feedback-avatar">
-            <div class="avatar-ring"></div>
-            <span>💬</span>
+        <h1 class="title">Your Voice Matters</h1>
+        <p class="subtitle">Help us shape the future of Tita Manager</p>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-number" id="suggestionsCount">0</span>
+            <span class="stat-label">Suggestions</span>
           </div>
-          <h1 class="title">Your Voice Matters</h1>
-          <p class="subtitle">Help us shape the future of Tita Manager</p>
-          <div class="stats">
-            <div class="stat-item">
-              <span class="stat-number" id="suggestionsCount">0</span>
-              <span class="stat-label">Suggestions</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number" id="satisfactionRate">0%</span>
-              <span class="stat-label">Satisfaction</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="rating-section">
-        <h2 class="section-title">Quick Rating</h2>
-        <div class="rating-cards">
-          <div class="rating-category" data-category="UI">
-            <div class="category-header">
-              <span class="category-icon">🎨</span>
-              <h3>User Interface</h3>
-            </div>
-            <div class="star-rating display-rating" id="uiRating">0 ★</div>
-          </div>
-
-          <div class="rating-category" data-category="Performance">
-            <div class="category-header">
-              <span class="category-icon">⚡</span>
-              <h3>Performance</h3>
-            </div>
-            <div class="star-rating display-rating" id="performanceRating">0 ★</div>
-          </div>
-
-          <div class="rating-category" data-category="Features">
-            <div class="category-header">
-              <span class="category-icon">🛠️</span>
-              <h3>Features</h3>
-            </div>
-            <div class="star-rating display-rating" id="featuresRating">0 ★</div>
+          <div class="stat-item">
+            <span class="stat-number" id="satisfactionRate">0%</span>
+            <span class="stat-label">Satisfaction</span>
           </div>
         </div>
       </div>
+    </div>
 
-      <button class="submit-btn" id="openRatingForm" style="margin-bottom: 15px;">
-        ⭐ Rate the Website
+    <div class="rating-section">
+      <h2 class="section-title">Quick Rating</h2>
+      <div class="rating-cards">
+        <div class="rating-category" data-category="UI">
+          <div class="category-header">
+            <span class="category-icon material-symbols-outlined" aria-hidden="true">brush</span>
+            <h3>User Interface</h3>
+          </div>
+          <div class="star-rating display-rating" id="uiRating"><span class="rating-value">0.0</span><span class="material-symbols-outlined icon-filled" aria-hidden="true">star</span></div>
+        </div>
+
+        <div class="rating-category" data-category="Performance">
+          <div class="category-header">
+            <span class="category-icon material-symbols-outlined" aria-hidden="true">speed</span>
+            <h3>Performance</h3>
+          </div>
+          <div class="star-rating display-rating" id="performanceRating"><span class="rating-value">0.0</span><span class="material-symbols-outlined icon-filled" aria-hidden="true">star</span></div>
+        </div>
+
+        <div class="rating-category" data-category="Features">
+          <div class="category-header">
+            <span class="category-icon material-symbols-outlined" aria-hidden="true">extension</span>
+            <h3>Features</h3>
+          </div>
+          <div class="star-rating display-rating" id="featuresRating"><span class="rating-value">0.0</span><span class="material-symbols-outlined icon-filled" aria-hidden="true">star</span></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="openRatingForm" style="margin-bottom: 15px;">
+      <span class="material-symbols-outlined icon-current" aria-hidden="true">rate_review</span>
+      <span>Rate the Website</span>
+    </button>
+
+    <div id="ratingForm" style="display: none; margin-bottom: 20px;">
+      <h3 style="text-align: center; margin: 5px 5px;">Rate the Website</h3>
+      <div class="rating-cards">
+        <div class="rating-category" data-category="UI">
+          <div class="category-header">
+            <span class="category-icon material-symbols-outlined" aria-hidden="true">brush</span>
+            <h3>User Interface</h3>
+          </div>
+          <div class="star-rating interactive" data-category="UI">
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+          </div>
+        </div>
+
+        <div class="rating-category" data-category="Performance">
+          <div class="category-header">
+            <span class="category-icon material-symbols-outlined" aria-hidden="true">speed</span>
+            <h3>Performance</h3>
+          </div>
+          <div class="star-rating interactive" data-category="Performance">
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+          </div>
+        </div>
+
+        <div class="rating-category" data-category="Features">
+          <div class="category-header">
+            <span class="category-icon material-symbols-outlined" aria-hidden="true">extension</span>
+            <h3>Features</h3>
+          </div>
+          <div class="star-rating interactive" data-category="Features">
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+            <span class="star material-symbols-outlined" aria-hidden="true">star</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="submitRatings">
+        <span class="btn-icon material-symbols-outlined icon-current" aria-hidden="true">rocket_launch</span>
+        <span>Submit Ratings</span>
       </button>
+    </div>
 
-      <div id="ratingForm" style="display: none; margin-bottom: 20px;">
-        <h3 style="text-align: center; margin: 5px 5px;">Rate the Website</h3>
-        <div class="rating-cards">
-          <div class="rating-category" data-category="UI">
-            <div class="category-header">
-              <span class="category-icon">🎨</span>
-              <h3>User Interface</h3>
-            </div>
-            <div class="star-rating interactive" data-category="UI">
-              <span class="star">★</span>
-              <span class="star">★</span>
-              <span class="star">★</span>
-              <span class="star">★</span>
-              <span class="star">★</span>
-            </div>
-          </div>
-
-          <div class="rating-category" data-category="Performance">
-            <div class="category-header">
-              <span class="category-icon">⚡</span>
-              <h3>Performance</h3>
-            </div>
-            <div class="star-rating interactive" data-category="Performance">
-              <span class="star">★</span>
-              <span class="star">★</span>
-              <span class="star">★</span>
-              <span class="star">★</span>
-              <span class="star">★</span>
-            </div>
-          </div>
-
-          <div class="rating-category" data-category="Features">
-            <div class="category-header">
-              <span class="category-icon">🛠️</span>
-              <h3>Features</h3>
-            </div>
-            <div class="star-rating interactive" data-category="Features">
-              <span class="star">★</span>
-              <span class="star">★</span>
-              <span class="star">★</span>
-              <span class="star">★</span>
-              <span class="star">★</span>
-            </div>
-          </div>
+    <div class="feedback-form">
+      <div class="form-container">
+        <div class="form-header">
+          <h2>Share Your Thoughts</h2>
+          <p>Every piece of feedback helps us improve</p>
         </div>
 
-        <button class="submit-btn" id="submitRatings">
-          <span class="btn-icon">✅</span> Submit Ratings
-        </button>
-      </div>
-
-      <div class="feedback-form">
-        <div class="form-container">
-          <div class="form-header">
-            <h2>Share Your Thoughts</h2>
-            <p>Every piece of feedback helps us improve</p>
+        <div class="form-parts">
+          <div class="field-group">
+            <label>Subject</label>
+            <input type="text" id="feedbackSubject" placeholder="Enter subject">
           </div>
 
-          <div class="form-parts">
-            <div class="field-group">
-              <label>Subject</label>
-              <input type="text" id="feedbackSubject" placeholder="Enter subject">
-            </div>
-
-            <div class="field-group">
-              <label>Your Feedback</label>
-              <textarea id="feedbackMessage" placeholder="Tell us what's on your mind."></textarea>
-            </div>
-
-            <div class="field-row">
-              <div class="field-group">
-                <label>Priority</label>
-                <select id="feedbackPriority">
-                  <option>Low</option>
-                  <option>Medium</option>
-                  <option>High</option>
-                </select>
-              </div>
-              <div class="field-group">
-                <label>Category</label>
-                <select id="feedbackCategory">
-                  <option>User Experience</option>
-                  <option>Performance</option>
-                  <option>Feature Request</option>
-                  <option>Bug Report</option>
-                </select>
-              </div>
-            </div>
-
-            <button class="submit-btn" id="submitFeedback">
-              <span class="btn-icon">🚀</span>
-              Send Feedback
-            </button>
+          <div class="field-group">
+            <label>Your Feedback</label>
+            <textarea id="feedbackMessage" placeholder="Tell us what's on your mind."></textarea>
           </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label>Priority</label>
+              <select id="feedbackPriority">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Category</label>
+              <select id="feedbackCategory">
+                <option>User Experience</option>
+                <option>Performance</option>
+                <option>Feature Request</option>
+                <option>Bug Report</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="submit-btn" id="submitFeedback">
+            <span class="btn-icon material-symbols-outlined icon-current" aria-hidden="true">send</span>
+            <span>Send Feedback</span>
+          </button>
         </div>
       </div>
+    </div>
 
-    </main>
+  </main>
+</div>
+
+<div class="search-modal" id="userSearchModal" aria-hidden="true">
+  <div class="search-panel">
+    <div class="search-header">
+      <h3>Find User</h3>
+      <button class="search-close" id="closeUserSearch" type="button"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></button>
+    </div>
+    <input type="search" id="userSearchInput" placeholder="Search by username or email">
+    <div class="search-results" id="userSearchResults"></div>
+    <p class="search-empty" id="userSearchEmpty">Type at least 2 characters.</p>
   </div>
+</div>
 
-  <div class="overlay"></div>
+<div class="overlay"></div>
 
-  <script type="module" src="js/firebase.js"></script>
-  <script type="module" src="js/feedback.js"></script>
-  <script type="module" src="./js/theme.js"></script>
-  <script type="module" src="./js/auth-check.js"></script>
+<script type="module" src="js/firebase.js"></script>
+<script type="module" src="js/feedback.js"></script>
+<script type="module" src="./js/theme.js"></script>
+<script type="module" src="./js/sidebar-admin.js"></script>
+<script type="module" src="./js/auth-check.js"></script>
+<script type="module" src="./js/user-search.js"></script>
 
 </body>
 
 </html>
+
+
+
+
+

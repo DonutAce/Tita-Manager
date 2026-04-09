@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="Styles/sidebar.css">
     <link rel="stylesheet" href="Styles/navbar.css">
     <link rel="stylesheet" href="Styles/about.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="themes/theme.css">
     <link rel="icon" type="image/png" href="Images/icon-logo.png">
 </head>
 
@@ -18,18 +18,22 @@
     <div class="sidebar">
         <div class="sidebar-header">
             <h2>Tita Manager</h2>
-            <label for="sidebar-toggle" class="close-btn">✕</label>
+            <label for="sidebar-toggle" class="close-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></label>
         </div>
 
         <div class="sidebar-nav">
-            <a href="home.html" class="nav-link">🏠 Home</a>
-            <a href="profile.html" class="nav-link">👤 Profile</a>
-            <a href="CTask.html" class="nav-link">➕ Create a Task</a>
-            <a href="games.html" class="nav-link">🎮 Games</a>
-            <a href="feedback.html" class="nav-link">💬 Give Feedback</a>
-            <a href="settings.html" class="nav-link">⚙️ Settings</a>
-            <a href="about.html" class="nav-link active">ℹ️ About us</a>
-            <a href="#" class="nav-link logout">🚪 Logout</a>
+            <a href="home.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">home</span><span>Home</span></a>
+            <a href="profile.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">account_circle</span><span>Profile</span></a>
+            <a href="games.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">sports_esports</span><span>Games</span></a>
+            <a href="CTask.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">edit_square</span><span>Create Task</span></a>
+            <a href="todo.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">task_alt</span><span>To-Do List</span></a>
+            <a href="notes.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">notes</span><span>Notes</span></a>
+            <a href="shop.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">storefront</span><span>Shop</span></a>
+            <a href="feedback.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">forum</span><span>Feedback</span></a>
+            <a href="settings.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">settings</span><span>Settings</span></a>
+            <a href="about.html" class="nav-link active"><span class="material-symbols-outlined icon-current" aria-hidden="true">info</span><span>About</span></a>
+            <a href="admin.html" class="nav-link admin-only"><span class="material-symbols-outlined icon-current" aria-hidden="true">admin_panel_settings</span><span>Admin</span></a>
+            <a href="#" class="nav-link logout"><span class="material-symbols-outlined icon-current" aria-hidden="true">logout</span><span>Logout</span></a>
         </div>
 
         <div class="sidebar-footer">
@@ -41,33 +45,33 @@
     <div class="main-content">
         <header class="header">
             <div class="header-left">
-                <label for="sidebar-toggle" class="menu-btn">☰ Menu</label>
+                <label for="sidebar-toggle" class="menu-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">menu</span><span>Menu</span></label>
                 <h1>Tita Manager</h1>
             </div>
             <div class="header-right">
                 <p>About Us</p>
-                <p>Our Team</p>
+                <button class="search-btn open-user-search" type="button">Search</button>
             </div>
         </header>
 
         <div class="about-container">
             <div class="banner">
                 <div class="banner-content">
-                    <h1>ℹ️ About Tita Manager</h1>
+                    <h1><span class="material-symbols-outlined icon-heading" aria-hidden="true">info</span>About Tita Manager</h1>
                     <p>Empowering productivity through innovation</p>
                 </div>
             </div>
 
             <div class="mission-vision">
                 <div class="mission-content">
-                    <div class="icons">🎯</div>
+                    <div class="icons material-symbols-outlined" aria-hidden="true">auto_awesome</div>
                     <h2>Our Mission</h2>
                     <p>Tita Manager is designed to help students and workers efficiently manage their time and tasks. We
                         believe in creating intuitive, powerful tools that boost productivity while maintaining
                         work-life balance.</p>
                 </div>
                 <div class="vision-content">
-                    <div class="icons">🌟</div>
+                    <div class="icons material-symbols-outlined" aria-hidden="true">auto_awesome</div>
                     <h2>Our Vision</h2>
                     <p>To become the leading task management platform that transforms how people organize their work and
                         achieve their goals through innovative technology.</p>
@@ -75,63 +79,64 @@
             </div>
 
             <div class="team-showcase">
-                <h2>👥 Meet Our Team</h2>
+                <h2><span class="material-symbols-outlined icon-heading" aria-hidden="true">groups</span>Meet Our Team</h2>
                 <div class="team">
                     <div class="team-member">
                         <div class="member-avatar">
-                            <img src="images/user.png" alt="Team Member">
+                            <img src="member/lloyd.jfif" alt="Team Member">
                         </div>
-                        <h3>name holder</h3>
-                        <p class="role">place holder</p>
+                        <h3>Mark Lloyd G. Garde</h3>
+                        <p class="role">Developer</p>
                     </div>
                     <div class="team-member">
                         <div class="member-avatar">
-                            <img src="images/user.png" alt="Team Member">
+                            <img src="member/mae.jpg" alt="Team Member">
                         </div>
-                        <h3>name holder</h3>
-                        <p class="role">place holder</p>
+                        <h3>Mae Anne Jandayan</h3>
+                        <p class="role">Leader</p>
                     </div>
                     <div class="team-member">
                         <div class="member-avatar">
-                            <img src="images/user.png" alt="Team Member">
+                            <img src="member/samantha.jfif" alt="Team Member">
                         </div>
-                        <h3>name holder</h3>
-                        <p class="role">place holder</p>
+                        <h3>Samantha H. Bulosan</h3>
+                        <p class="role">Assistant Leader</p>
                     </div>
                     <div class="team-member">
                         <div class="member-avatar">
-                            <img src="images/user.png" alt="Team Member">
+                            <img src="member/lad.jpg" alt="Team Member">
                         </div>
-                        <h3>name holder</h3>
-                        <p class="role">place holder</p>
+                        <h3>Fernando Jose I. Ladlad</h3>
+                        <p class="role">Member</p>
                     </div>
                     <div class="team-member">
                         <div class="member-avatar">
-                            <img src="images/user.png" alt="Team Member">
+                            <img src="member/iann.png" alt="Team Member">
                         </div>
-                        <h3>name holder</h3>
-                        <p class="role">place holder</p>
+                        <h3>Ian D. Valenciano</h3>
+                        <p class="role">Member</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="member/michael.jfif" alt="Team Member">
+                        </div>
+                        <h3>Michael Villaguarda</h3>
+                        <p class="role">Member</p>
                     </div>
                     <div class="team-member">
                         <div class="member-avatar">
-                            <img src="images/user.png" alt="Team Member">
+                            <img src="member/Shaneia.jpg" alt="Team Member">
                         </div>
-                        <h3>name holder</h3>
-                        <p class="role">place holder</p>
+                        <h3>Shaneia brigette R. Cabaltea</h3>
+                        <p class="role">Member</p>
                     </div>
                     <div class="team-member">
                         <div class="member-avatar">
-                            <img src="images/user.png" alt="Team Member">
+                            <img src="member/zy.jpg" alt="Team Member">
                         </div>
-                        <h3>name holder</h3>
-                        <p class="role">place holder</p>
-                    </div>
-                    <div class="team-member">
-                        <div class="member-avatar">
-                            <img src="images/user.png" alt="Team Member">
-                        </div>
-                        <h3>name holder</h3>
-                        <p class="role">place holder</p>
+                        <h3>zyrel Soriano</h3>
+                        <p class="role">Member</p>
                     </div>
                 </div>
             </div>
@@ -139,22 +144,22 @@
 
             <div class="contact-section">
                 <div class="contact-header">
-                    <h2>📞 Get In Touch</h2>
+                    <h2><span class="material-symbols-outlined icon-heading" aria-hidden="true">contact_phone</span>Get In Touch</h2>
                     <p>Ready to boost your productivity? Contact us!</p>
                 </div>
                 <div class="contacts">
                     <div class="contact-content">
-                        <i class="fas fa-envelope"></i>
+                        <span class="material-symbols-outlined icon-filled" aria-hidden="true">mail</span>
                         <h3>Email</h3>
                         <p>Titamanager@gmail.com</p>
                     </div>
                     <div class="contact-content">
-                        <i class="fas fa-phone"></i>
+                        <span class="material-symbols-outlined icon-filled" aria-hidden="true">call</span>
                         <h3>Phone</h3>
                         <p>0912345689</p>
                     </div>
                     <div class="contact-content">
-                        <i class="fas fa-map-marker-alt"></i>
+                        <span class="material-symbols-outlined icon-filled" aria-hidden="true">location_on</span>
                         <h3>Address</h3>
                         <p>SCAS Extension Campus, H5HC+X85, Antipolo City, 1870 Rizal</p>
                     </div>
@@ -163,9 +168,28 @@
         </div>
     </div>
 
+    <div class="search-modal" id="userSearchModal" aria-hidden="true">
+        <div class="search-panel">
+            <div class="search-header">
+                <h3>Find User</h3>
+                <button class="search-close" id="closeUserSearch" type="button"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></button>
+            </div>
+            <input type="search" id="userSearchInput" placeholder="Search by username or email">
+            <div class="search-results" id="userSearchResults"></div>
+            <p class="search-empty" id="userSearchEmpty">Type at least 2 characters.</p>
+        </div>
+    </div>
+
     <div class="overlay"></div>
     <script type="module" src="./js/theme.js"></script>
+    <script type="module" src="./js/sidebar-admin.js"></script>
     <script type="module" src="./js/auth-check.js"></script>
+    <script type="module" src="./js/user-search.js"></script>
 </body>
 
 </html>
+
+
+
+
+

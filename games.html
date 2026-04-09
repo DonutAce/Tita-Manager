@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="Styles/games.css">
     <link rel="stylesheet" href="Styles/sidebar.css">
     <link rel="stylesheet" href="Styles/navbar.css">
+    <link rel="stylesheet" href="themes/theme.css">
     <link rel="icon" type="image/png" href="Images/icon-logo.png">
 </head>
 
@@ -19,135 +20,160 @@
     <div class="sidebar">
         <div class="sidebar-header">
             <h2>Tita Manager</h2>
-            <label for="sidebar-toggle" class="close-btn">✕</label>
+            <label for="sidebar-toggle" class="close-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></label>
         </div>
 
         <div class="sidebar-nav">
-            <a href="home.html" class="nav-link">🏠 Home</a>
-            <a href="profile.html" class="nav-link">👤 Profile</a>
-            <a href="CTask.html" class="nav-link">➕ Create a Task</a>
-            <a href="games.html" class="nav-link active">🎮 Games</a>
-            <a href="feedback.html" class="nav-link">💬 Give Feedback</a>
-            <a href="settings.html" class="nav-link">⚙️ Settings</a>
-            <a href="about.html" class="nav-link">ℹ️ About us</a>
-            <a href="#" class="nav-link logout">🚪 Logout</a>
+            <a href="home.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">home</span><span>Home</span></a>
+            <a href="profile.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">account_circle</span><span>Profile</span></a>
+            <a href="games.html" class="nav-link active"><span class="material-symbols-outlined icon-current" aria-hidden="true">sports_esports</span><span>Games</span></a>
+            <a href="CTask.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">edit_square</span><span>Create Task</span></a>
+            <a href="todo.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">task_alt</span><span>To-Do List</span></a>
+            <a href="notes.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">notes</span><span>Notes</span></a>
+            <a href="shop.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">storefront</span><span>Shop</span></a>
+            <a href="feedback.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">forum</span><span>Feedback</span></a>
+            <a href="settings.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">settings</span><span>Settings</span></a>
+            <a href="about.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">info</span><span>About</span></a>
+            <a href="admin.html" class="nav-link admin-only"><span class="material-symbols-outlined icon-current" aria-hidden="true">admin_panel_settings</span><span>Admin</span></a>
+            <a href="#" class="nav-link logout"><span class="material-symbols-outlined icon-current" aria-hidden="true">logout</span><span>Logout</span></a>
         </div>
 
         <div class="sidebar-footer">
             <p>Hello there!</p>
             <p>Hope you're having a great day!</p>
         </div>
-
     </div>
 
     <div class="main-content">
         <header class="header">
             <div class="header-left">
-                <label for="sidebar-toggle" class="menu-btn">☰ Menu</label>
+                <label for="sidebar-toggle" class="menu-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">menu</span><span>Menu</span></label>
                 <h1>Tita Manager</h1>
             </div>
             <div class="header-right">
-                <p>Mini Games</p>
-                <p>Earn rewards</p>
+                <p>Games</p>
+                <button class="search-btn open-user-search" type="button">Search</button>
             </div>
         </header>
 
         <main class="games-content">
             <div class="game-banner">
                 <div class="banner-content">
-                    <h1>🎮 Game Arena</h1>
+                    <h1><span class="material-symbols-outlined icon-heading" aria-hidden="true">sports_esports</span>Game Arena</h1>
                     <p>Challenge yourself and earn rewards</p>
-                    <!-- <div class="xp-display">0</div> -->
                 </div>
             </div>
 
-            <!--<div class="zigzag-container">
-                <div class="stat-box left">
-                    <span class="stat-icon">🎯</span>
-                    <div class="stat-info">
-                        <h3>0</h3>
-                        <p>Games Played</p>
-                    </div>
-                </div>
-                <div class="stat-box right">
-                    <span class="stat-icon">🏅</span>
-                    <div class="stat-info">
-                        <h3>0</h3>
-                        <p>High Score</p>
-                    </div>
-                </div>
-                <div class="stat-box left">
-                    <span class="stat-icon">🎖️</span>
-                    <div class="stat-info">
-                        <h3>0</h3>
-                        <p>Achievements</p>
-                    </div>
-                </div>
-            </div> -->
-
             <div class="games-arena">
-                <h2>🎲 Game Collection</h2>
+                <h2><span class="material-symbols-outlined icon-heading" aria-hidden="true">apps</span>Game Collection</h2>
                 <div class="games-content">
                     <div class="game-circle">
-                        <div class="game-icon">🔍</div>
+                        <div class="game-icon material-symbols-outlined" aria-hidden="true">psychology_alt</div>
                         <h3>Guess The Word <span> By AI</span></h3>
                         <a href="games-to-play/guess the word AI/GTW.html"><button class="play-btn">Play</button></a>
                     </div>
                     <div class="game-circle">
-                        <div class="game-icon">🗿</div>
+                        <div class="game-icon material-symbols-outlined" aria-hidden="true">history_edu</div>
                         <h3>History Timeline<span> By AI</span></h3>
-                        <a href="games-to-play/History Timeline AI/History-timeline.html"> <button class="play-btn">Play</button></a>
+                        <a href="games-to-play/History Timeline AI/History-timeline.html"> <button
+                                class="play-btn">Play</button></a>
                     </div>
                     <div class="game-circle">
-                        <div class="game-icon">🎭</div>
+                        <div class="game-icon material-symbols-outlined" aria-hidden="true">fact_check</div>
                         <h3>Fact or Fake<span> By AI</span></h3>
-                      <a href="games-to-play/fact or fake AI/FoF.html"> <button class="play-btn">Play</button> </a>
+                        <a href="games-to-play/fact or fake AI/FoF.html"> <button class="play-btn">Play</button> </a>
                     </div>
                     <div class="game-circle">
-                        <div class="game-icon">∜</div>
-                         <h3>Math Quiz<span> By AI</span></h3>
-                       <a href="games-to-play/math quiz (AI)/math-quiz.html">  <button class="play-btn">Play</button> </a>
+                        <div class="game-icon material-symbols-outlined" aria-hidden="true">calculate</div>
+                        <h3>Math Quiz<span> By AI</span></h3>
+                        <a href="games-to-play/math quiz (AI)/math-quiz.html"> <button class="play-btn">Play</button>
+                        </a>
                     </div>
                     <div class="game-circle">
-                        <div class="game-icon">📝</div>
-                        <h3>Grammaticode <span> By Group 1</span></h3>
-                        <a href="games-to-play/Grammarticode By Group 1/home.html"> <button class="play-btn">Play</button></a>
+                        <div class="game-icon material-symbols-outlined" aria-hidden="true">back_hand</div>
+                        <h3>Rock Paper Scissors <span> By Group 1</span></h3>
+                        <a href="games-to-play/Rock Paper Scissors/rps.html"> <button
+                                class="play-btn">Play</button></a>
                     </div>
                     <div class="game-circle">
-                        <div class="game-icon">🧠</div>
-                         <h3>Word Match <span> By AI</span></h3>
-                        <a href="games-to-play/word match AI/wordMatch.html"> <button class="play-btn">Play</button> </a>
+                        <div class="game-icon material-symbols-outlined" aria-hidden="true">spellcheck</div>
+                        <h3>Word Match <span> By AI</span></h3>
+                        <a href="games-to-play/word match AI/wordMatch.html"> <button class="play-btn">Play</button>
+                        </a>
+                    </div>
+                    <div class="game-circle">
+                        <div class="game-icon material-symbols-outlined" aria-hidden="true">pets</div>
+                        <h3>Snake Game <span> By AI</span></h3>
+                        <a href="games-to-play/snake-game/snake-game.html"> <button class="play-btn">Play</button>
+                        </a>
+                    </div>
+                    <div class="game-circle">
+                        <div class="game-icon material-symbols-outlined" aria-hidden="true">grid_3x3</div>
+                        <h3>Tic-Tac-Toe <span> By AI</span></h3>
+                        <a href="games-to-play/tic-tac-toe/tic-tac-toe.html"> <button class="play-btn">Play</button>
+                        </a>
+                    </div>
+                    <div class="game-circle">
+                        <div class="game-icon material-symbols-outlined" aria-hidden="true">keyboard</div>
+                        <h3>Typing Speed Test <span> By AI</span></h3>
+                        <a href="games-to-play/typing speed/type-speed.html"> <button class="play-btn">Play</button>
+                        </a>
+                    </div>
+                    <div class="game-circle">
+                        <div class="game-icon material-symbols-outlined" aria-hidden="true">timer</div>
+                        <h3>Reaction Time <span> By AI</span></h3>
+                        <a href="games-to-play/Reaction Time Test/rtt.html"> <button class="play-btn">Play</button>
+                        </a>
                     </div>
                 </div>
             </div>
 
-           <!-- <div class="leaderboard">
-                <h2>🏆 Champions</h2>
-                <div class="places">
-                    <div class="places second">
-                        <div class="place-number">🥈</div>
-                        <div class="place-score">0 XP</div>
+            <section class="games-leaderboard">
+                <div class="leaderboard-head">
+                    <div>
+                        <h2>Top Game EXP</h2>
+                        <p>Highest EXP earned from games</p>
                     </div>
-                    <div class="places first">
-                        <div class="place-number">🥇</div>
-                        <div class="place-score">0 XP</div>
+                    <span class="leaderboard-hint">Updates live</span>
+                </div>
+                <div class="leaderboard-card">
+                    <div class="leaderboard-row leaderboard-row-head">
+                        <span>Rank</span>
+                        <span>Player</span>
+                        <span>Game EXP</span>
                     </div>
-                    <div class="places third">
-                        <div class="place-number">🥉</div>
-                        <div class="place-score">0 XP</div>
+                    <div id="gamesLeaderboard" class="leaderboard-body">
+                        <div class="leaderboard-empty">Loading leaderboard...</div>
                     </div>
                 </div>
-                <div class="your-rank">
-                    <span>Your Rank: 8th Place - 0 XP</span>
-                </div>
-            </div> -->
+            </section>
         </main>
+    </div>
+
+    <div class="search-modal" id="userSearchModal" aria-hidden="true">
+        <div class="search-panel">
+            <div class="search-header">
+                <h3>Find User</h3>
+                <button class="search-close" id="closeUserSearch" type="button"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></button>
+            </div>
+            <input type="search" id="userSearchInput" placeholder="Search by username or email">
+            <div class="search-results" id="userSearchResults"></div>
+            <p class="search-empty" id="userSearchEmpty">Type at least 2 characters.</p>
+        </div>
     </div>
 
     <div class="overlay"></div>
     <script type="module" src="./js/theme.js"></script>
+    <script type="module" src="./js/sidebar-admin.js"></script>
     <script type="module" src="./js/auth-check.js"></script>
+    <script type="module" src="./js/games-leaderboard.js"></script>
+    <script type="module" src="./js/user-search.js"></script>
 
 </body>
 
 </html>
+
+
+
+
+

@@ -4,46 +4,63 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Log in on Tita Manager</title>
-  <link rel="stylesheet" href="Styles/Accounting.css"/>
+  <link rel="stylesheet" href="Styles/Accounting.css">
   <link rel="icon" type="image/png" href="Images/icon-logo.png">
 </head>
-<body>
-
-  <div class="wrapper">
-    <form id="login-form">
-      <h1>Login</h1>
-
-      <div class="input-box">
-        <input type="email" id="email" placeholder="Email" required>
+<body class="auth-page login-page">
+  <main class="auth-shell">
+    <section class="auth-panel auth-panel-left">
+      <div class="brand-row">
+        <img src="Images/icon-logo.png" alt="Tita Manager logo" class="brand-logo">
+        <p class="brand-name">Tita Manager</p>
       </div>
 
-      <div class="input-box">
-        <input type="password" id="password" placeholder="Password" required>
+      <form id="login-form" class="auth-form">
+        <h1>Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to continue your productivity flow.</p>
+
+        <div class="input-box">
+          <input type="email" id="email" placeholder="Email" required>
+        </div>
+
+        <div class="input-box">
+          <input type="password" id="password" placeholder="Password" required>
+        </div>
+
+        <div class="show-password">
+          <label><input type="checkbox" onclick="togglePassword()"> Show Password</label>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <button type="submit" class="btn">Log In</button>
+
+        <div class="social-login">
+          <p>Or continue with</p>
+          <div class="social-actions">
+            <button id="googleLoginBtn" class="btn-google" type="button">
+              <img src="Images/google-logo.png" alt="Google">
+              <span>Google</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="register-link">
+          <p>Do not have an account? <a href="Sign-up.html">Create one</a></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="auth-panel auth-panel-right">
+      <div class="glow-shape"></div>
+      <div class="hero-content">
+        <h2>Welcome.</h2>
+        <p>Plan tasks, track progress, and stay focused with one workspace.</p>
       </div>
+    </section>
+  </main>
 
-      <div class="show-password">
-        <label><input type="checkbox" onclick="togglePassword()"> Show Password</label>
-      </div>
-
-      <!-- 🔹 Error / Success Message -->
-      <div id="message" class="message"></div>
-      
-      <button type="submit" class="btn">Login</button>
-      <div class="register-link">
-        <p>Don't have an account? <a href="sign-up.html">Register</a></p>
-      </div>
-    </form>
-
-    <!-- Social login buttons -->
-    <div class="social-login">
-      <p>Or log in with:</p>
-      <button id="googleLoginBtn" class="btn-google"><img src="Images/google-logo.png"></button>
-    </div>
-  </div>
-
-  <!-- Firebase + Login Script -->
   <script type="module" src="js/login.js"></script>
-
   <script>
     function togglePassword() {
       const password = document.getElementById("password");

@@ -1,35 +1,43 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Settings - Tita Manager</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="Styles/settings.css">
+    <link rel="stylesheet" href="themes/theme.css">
     <link rel="stylesheet" href="Styles/navbar.css">
     <link rel="stylesheet" href="Styles/sidebar.css">
     <link rel="icon" type="image/png" href="Images/icon-logo.png">
 </head>
+
 <body>
     <input type="checkbox" id="sidebar-toggle">
 
     <div class="sidebar">
         <div class="sidebar-header">
             <h2>Tita Manager</h2>
-            <label for="sidebar-toggle" class="close-btn">✕</label>
+            <label for="sidebar-toggle" class="close-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></label>
         </div>
-        
+
         <div class="sidebar-nav">
-            <a href="home.html" class="nav-link">🏠 Home</a>
-            <a href="profile.html" class="nav-link">👤 Profile</a>
-            <a href="CTask.html" class="nav-link">➕ Create a Task</a>
-            <a href="games.html" class="nav-link">🎮 Games</a>
-            <a href="feedback.html" class="nav-link">💬 Give Feedback</a>
-            <a href="settings.html" class="nav-link active">⚙️ Settings</a>
-            <a href="about.html" class="nav-link">ℹ️ About us</a>
-            <a href="#" class="nav-link logout">🚪 Logout</a>
+            <a href="home.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">home</span><span>Home</span></a>
+            <a href="profile.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">account_circle</span><span>Profile</span></a>
+            <a href="games.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">sports_esports</span><span>Games</span></a>
+            <a href="CTask.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">edit_square</span><span>Create Task</span></a>
+            <a href="todo.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">task_alt</span><span>To-Do List</span></a>
+            <a href="notes.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">notes</span><span>Notes</span></a>
+            <a href="shop.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">storefront</span><span>Shop</span></a>
+            <a href="feedback.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">forum</span><span>Feedback</span></a>
+            <a href="settings.html" class="nav-link active"><span class="material-symbols-outlined icon-current" aria-hidden="true">settings</span><span>Settings</span></a>
+            <a href="about.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">info</span><span>About</span></a>
+            <a href="admin.html" class="nav-link admin-only"><span class="material-symbols-outlined icon-current" aria-hidden="true">admin_panel_settings</span><span>Admin</span></a>
+            <a href="#" class="nav-link logout"><span class="material-symbols-outlined icon-current" aria-hidden="true">logout</span><span>Logout</span></a>
         </div>
-        
+
         <div class="sidebar-footer">
             <p>Hello there!</p>
             <p>Hope you're having a great day!</p>
@@ -39,19 +47,19 @@
     <div class="main-content">
         <header class="header">
             <div class="header-left">
-                <label for="sidebar-toggle" class="menu-btn">☰ Menu</label>
+                <label for="sidebar-toggle" class="menu-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">menu</span><span>Menu</span></label>
                 <h1>Tita Manager</h1>
             </div>
             <div class="header-right">
                 <p>Settings</p>
-                <p>Customize your experience</p>
+                <button class="search-btn open-user-search" type="button">Search</button>
             </div>
         </header>
 
         <main class="settings-content">
             <div class="glow">
                 <div class="glow-content">
-                    <div class="settings-icon">⚙️</div>
+                    <div class="settings-icon material-symbols-outlined" aria-hidden="true">settings</div>
                     <h1>Settings & Preferences</h1>
                     <p>Customize your Tita Manager experience to suit your workflow</p>
                 </div>
@@ -60,24 +68,42 @@
             <div class="settings-grid">
                 <div class="settings-danger">
                     <div class="section-header">
-                        <h2>🎨 Appearance</h2>
-                        <p>Customize the look and feel</p>
+                        <h2><span class="material-symbols-outlined icon-heading" aria-hidden="true">palette</span>Theme</h2>
+                        <p>Default Themes</p>
+                        <span class="theme-hint">Adjust the color of the interface for better visibility.</span>
+                    </div>
+                    <div class="theme-picker" id="theme-picker">
+                        <button class="theme-swatch" type="button" data-theme-option="light" aria-label="Light Theme">
+                            <span class="theme-color" style="--swatch-a:#F9F5F0;--swatch-b:#F2EAD3;"></span>
+                        </button>
+                        <button class="theme-swatch" type="button" data-theme-option="dark" aria-label="Dark Theme">
+                            <span class="theme-color" style="--swatch-a:#222831;--swatch-b:#393E46;"></span>
+                        </button>
+                        <button class="theme-swatch locked" type="button" data-theme-option="aurora" aria-label="Aurora Theme" disabled>
+                            <span class="theme-color" style="--swatch-a:#000000;--swatch-b:#9929EA;"></span>
+                        </button>
+                        <button class="theme-swatch locked" type="button" data-theme-option="ember" aria-label="Ember Theme" disabled>
+                            <span class="theme-color" style="--swatch-a:#111F35;--swatch-b:#F63049;"></span>
+                        </button>
+                        <button class="theme-swatch locked" type="button" data-theme-option="olive" aria-label="Olive Theme" disabled>
+                            <span class="theme-color" style="--swatch-a:#1B211A;--swatch-b:#628141;"></span>
+                        </button>
+                        <button class="theme-swatch locked" type="button" data-theme-option="pink" aria-label="Pink Theme" disabled>
+                            <span class="theme-color" style="--swatch-a:#FE9EC7;--swatch-b:#44ACFF;"></span>
+                        </button>
+                        <div class="theme-refresh" aria-hidden="true"><span class="material-symbols-outlined icon-current" aria-hidden="true">autorenew</span></div>
                     </div>
                     <div class="setting-item">
                         <div class="setting-info">
-                            <label>Dark Mode</label>
-                            <span>Toggle between light and dark themes</span>
-                        </div>
-                        <div class="toggle-switch">
-                            <input type="checkbox" id="dark-mode" checked>
-                            <label for="dark-mode" class="slider"></label>
+                            <label>Current Theme</label>
+                            <span id="active-theme-label">Light</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="settings-danger">
                     <div class="section-header">
-                        <h2>🔔 Notifications</h2>
+                        <h2><span class="material-symbols-outlined icon-heading" aria-hidden="true">notifications_active</span>Notifications</h2>
                         <p>Manage your notification preferences</p>
                     </div>
                     <div class="setting-item">
@@ -94,7 +120,7 @@
 
                 <div class="settings-danger">
                     <div class="section-header">
-                        <h2>📊 Productivity</h2>
+                        <h2><span class="material-symbols-outlined icon-heading" aria-hidden="true">insights</span>Productivity</h2>
                         <p>Optimize your workflow settings</p>
                     </div>
                     <div class="setting-item">
@@ -112,7 +138,7 @@
 
                 <div class="settings-danger danger-zone">
                     <div class="section-header">
-                        <h2>⚠️ Danger Zone</h2>
+                        <h2><span class="material-symbols-outlined icon-heading" aria-hidden="true">warning</span>Danger Zone</h2>
                         <p>Irreversible actions - proceed with caution</p>
                     </div>
                     <div class="setting-item">
@@ -126,7 +152,7 @@
             </div>
 
             <div class="save-section">
-                <button class="save-btn">💾 Save All Changes</button>
+                <button class="save-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">save</span><span>Save All Changes</span></button>
                 <p>Changes are saved automatically</p>
             </div>
         </main>
@@ -143,9 +169,29 @@
         </div>
     </div>
 
+    <div class="search-modal" id="userSearchModal" aria-hidden="true">
+        <div class="search-panel">
+            <div class="search-header">
+                <h3>Find User</h3>
+                <button class="search-close" id="closeUserSearch" type="button"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></button>
+            </div>
+            <input type="search" id="userSearchInput" placeholder="Search by username or email">
+            <div class="search-results" id="userSearchResults"></div>
+            <p class="search-empty" id="userSearchEmpty">Type at least 2 characters.</p>
+        </div>
+    </div>
+
     <div class="overlay"></div>
+    <script type="module" src="js/theme.js"></script>
     <script type="module" src="js/settings.js"></script>
-    <script type="module" src="./js/theme.js"></script>
+    <script type="module" src="./js/sidebar-admin.js"></script>
     <script type="module" src="./js/auth-check.js"></script>
+    <script type="module" src="./js/user-search.js"></script>
+
 </body>
+
 </html>
+
+
+
+

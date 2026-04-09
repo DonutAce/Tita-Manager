@@ -1,4 +1,4 @@
-import { auth, db } from "./firebase.js";
+﻿import { auth, db } from "./firebase.js";
 import { collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
 
 // DOM container for reminders
@@ -25,7 +25,7 @@ function clearReminders() {
 auth.onAuthStateChanged((user) => {
     if (!user) {
         // Redirect to login if not logged in
-        window.location.href = "log-in.html";
+        window.location.href = "Log-in.html";
         return;
     }
 

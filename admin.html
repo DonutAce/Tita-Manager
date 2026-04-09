@@ -1,45 +1,127 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Task Approval</title>
+  <title>Admin Dashboard - Tita Manager</title>
+  <link rel="stylesheet" href="themes/theme.css">
+  <link rel="stylesheet" href="Styles/sidebar.css">
+  <link rel="stylesheet" href="Styles/navbar.css">
   <link rel="stylesheet" href="Styles/admin.css">
+  <link rel="icon" type="image/png" href="Images/icon-logo.png">
 </head>
 
 <body>
-  <div class="container">
-        <h1>Task Approval</h1>
-        
-        <div id="loading" class="loading">
-            Loading pending tasks...
+  <input type="checkbox" id="sidebar-toggle">
+
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>Tita Manager</h2>
+      <label for="sidebar-toggle" class="close-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></label>
+    </div>
+
+    <div class="sidebar-nav">
+      <a href="home.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">home</span><span>Home</span></a>
+      <a href="profile.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">account_circle</span><span>Profile</span></a>
+      <a href="games.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">sports_esports</span><span>Games</span></a>
+      <a href="CTask.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">edit_square</span><span>Create Task</span></a>
+      <a href="todo.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">task_alt</span><span>To-Do List</span></a>
+      <a href="notes.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">notes</span><span>Notes</span></a>
+      <a href="shop.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">storefront</span><span>Shop</span></a>
+      <a href="feedback.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">forum</span><span>Feedback</span></a>
+      <a href="settings.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">settings</span><span>Settings</span></a>
+      <a href="about.html" class="nav-link"><span class="material-symbols-outlined icon-current" aria-hidden="true">info</span><span>About</span></a>
+      <a href="admin.html" class="nav-link active"><span class="material-symbols-outlined icon-current" aria-hidden="true">admin_panel_settings</span><span>Admin</span></a>
+      <a href="#" id="logoutLink" class="nav-link logout"><span class="material-symbols-outlined icon-current" aria-hidden="true">logout</span><span>Logout</span></a>
+    </div>
+
+    <div class="sidebar-footer">
+      <p>Administrator Panel</p>
+      <p>Manage users and approvals</p>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <header class="header">
+      <div class="header-left">
+        <label for="sidebar-toggle" class="menu-btn"><span class="material-symbols-outlined icon-current" aria-hidden="true">menu</span><span>Menu</span></label>
+        <h1>Tita Manager</h1>
+      </div>
+      <div class="header-right">
+        <p>Admin Dashboard</p>
+        <button class="search-btn open-user-search" type="button">Search</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <section class="admin-panel">
+        <div class="panel-header">
+          <h2>Pending Creations</h2>
+          <p>Approve or reject user task proofs</p>
         </div>
-        
-        <div id="proofContainer" class="hidden">
-            <div class="image-wrapper">
-                <img id="proofImage" class="proof-image" alt="Task proof" />
-            </div>
-            
-            <div id="taskInfo" class="task-info">
-                <!-- Task information will be populated here -->
-            </div>
-            
+        <div id="adminLoading" class="loading-text">Loading pending items...</div>
+        <div id="proofList" class="proof-list"></div>
+      </section>
+
+      <section class="admin-grid">
+        <section class="admin-panel">
+          <div class="panel-header">
+            <h2>Manage EXP</h2>
+            <p>Add or deduct EXP from a selected user</p>
+          </div>
+          <form id="xpForm" class="admin-form">
+            <label for="xpUserSelect">User</label>
+            <select id="xpUserSelect" required></select>
+            <label for="xpAmount">EXP Amount</label>
+            <input id="xpAmount" type="number" min="1" step="1" value="50" required>
             <div class="button-group">
-                <button id="approveBtn" class="approve-btn">Approve</button>
-                <button id="rejectBtn" class="reject-btn">Reject</button>
+              <button type="submit" class="approve-btn">Add EXP</button>
+              <button type="button" id="deductXpBtn" class="reject-btn">Deduct EXP</button>
             </div>
-        </div>
-        
-        <div id="message" class="message hidden">
-            <!-- Success/error messages will appear here -->
-        </div>
-    </div>
+          </form>
+        </section>
 
-    <!-- Image Modal for full-size viewing -->
-    <div id="imageModal" class="image-modal">
-        <img id="modalImage" alt="Full size proof" />
-    </div>
+        <section class="admin-panel">
+          <div class="panel-header">
+            <h2>Admin Access</h2>
+            <p>Promote or remove admin access</p>
+          </div>
+          <form id="promoteForm" class="admin-form">
+            <label for="promoteUserSelect">User</label>
+            <select id="promoteUserSelect" required></select>
+            <div class="button-group">
+              <button type="submit" class="approve-btn">Make Admin</button>
+              <button type="button" id="demoteBtn" class="reject-btn">Remove Admin</button>
+            </div>
+          </form>
+        </section>
+      </section>
 
+      <p id="statusMessage" class="status-message"></p>
+    </main>
+  </div>
+
+  <div class="search-modal" id="userSearchModal" aria-hidden="true">
+    <div class="search-panel">
+      <div class="search-header">
+        <h3>Find User</h3>
+        <button class="search-close" id="closeUserSearch" type="button"><span class="material-symbols-outlined icon-current" aria-hidden="true">close</span></button>
+      </div>
+      <input type="search" id="userSearchInput" placeholder="Search by username or email">
+      <div class="search-results" id="userSearchResults"></div>
+      <p class="search-empty" id="userSearchEmpty">Type at least 2 characters.</p>
+    </div>
+  </div>
+
+  <div class="overlay"></div>
+
+  <div id="imageModal" class="image-modal">
+    <img id="modalImage" alt="Full size proof">
+  </div>
+
+  <script type="module" src="./js/theme.js"></script>
   <script type="module" src="./js/admin.js"></script>
+  <script type="module" src="./js/user-search.js"></script>
 </body>
 </html>
+

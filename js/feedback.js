@@ -32,6 +32,15 @@ const notificationContainer = document.createElement("div");
 notificationContainer.className = "notification-container";
 document.body.prepend(notificationContainer);
 
+function renderDisplayRating(targetId, value) {
+  const target = document.getElementById(targetId);
+  if (!target) return;
+  target.innerHTML = `
+    <span class="rating-value">${value.toFixed(1)}</span>
+    <span class="material-symbols-outlined icon-filled" aria-hidden="true">star</span>
+  `;
+}
+
 function showNotification(message, type = "info", duration = 3000) {
   const notif = document.createElement("div");
   notif.className = `notification ${type}`; // types: info, success, warning, error
@@ -86,7 +95,7 @@ if (submitRatingsBtn) {
       !selectedRatings.Performance ||
       !selectedRatings.Features
     ) {
-      showNotification("⚠️ Please rate all categories before submitting!");
+      showNotification("Please rate all categories before submitting.");
       return;
     }
 
@@ -98,11 +107,11 @@ if (submitRatingsBtn) {
         timestamp: new Date(),
       });
 
-      showNotification("✅ Thank you! Your rating was submitted.");
+      showNotification("Thanks! Your rating was submitted.");
       updateQuickRatings();
     } catch (err) {
       console.error("Error saving rating:", err);
-      showNotification("❌ Failed to submit rating. Try again later.");
+      showNotification("Couldn't submit your rating. Please try again.");
     }
   });
 }
@@ -129,20 +138,21 @@ async function updateQuickRatings() {
     let perfAvg = perfTotal / count;
     let featAvg = featTotal / count;
 
-    document.getElementById("uiRating").innerText = uiAvg.toFixed(1) + " ★";
-    document.getElementById("performanceRating").innerText =
-      perfAvg.toFixed(1) + " ★";
-    document.getElementById("featuresRating").innerText =
-      featAvg.toFixed(1) + " ★";
+    renderDisplayRating("uiRating", uiAvg);
+    renderDisplayRating("performanceRating", perfAvg);
+    renderDisplayRating("featuresRating", featAvg);
 
     let satisfaction = ((uiAvg + perfAvg + featAvg) / 15) * 100;
     document.getElementById("satisfactionRate").innerText =
       satisfaction.toFixed(0) + "%";
   } else {
+    renderDisplayRating("uiRating", 0);
+    renderDisplayRating("performanceRating", 0);
+    renderDisplayRating("featuresRating", 0);
     document.getElementById("satisfactionRate").innerText = "0%";
   }
 
-  // ✅ Also update suggestion count
+  // Also update suggestion count
   updateSuggestionsCount();
 }
 
@@ -175,7 +185,7 @@ if (submitFeedbackBtn) {
     const category = document.getElementById("feedbackCategory").value;
 
     if (!subject || !message) {
-      showNotification("⚠️ Please fill in all fields before submitting.");
+      showNotification("Please fill in all fields before submitting.");
       return;
     }
 
@@ -188,7 +198,7 @@ if (submitFeedbackBtn) {
         category: category,
       });
 
-      // ✅ Increase suggestions counter in Firestore
+      // Increase suggestions counter in Firestore
       const statsRef = doc(db, "feedback_stats", "global");
       await updateDoc(statsRef, { suggestions: increment(1) }).catch(
         async () => {
@@ -197,7 +207,7 @@ if (submitFeedbackBtn) {
         }
       );
 
-      showNotification("✅ Thank you! Your feedback was sent to our email.");
+      showNotification("Thanks! Your feedback was sent.");
       document.getElementById("feedbackSubject").value = "";
       document.getElementById("feedbackMessage").value = "";
 
@@ -205,7 +215,7 @@ if (submitFeedbackBtn) {
       updateSuggestionsCount();
     } catch (error) {
       console.error("EmailJS Error:", error);
-      showNotification("❌ Failed to send feedback. Try again later.");
+      showNotification("Couldn't send your feedback. Please try again.");
     }
   });
 }

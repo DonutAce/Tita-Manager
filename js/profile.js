@@ -1,16 +1,16 @@
-// js/profile.js
+﻿// js/profile.js
 import { auth, db } from "./firebase.js";
 import { doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-storage.js";
 import { updateProfile } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
-const storage = getStorage();
 
 
 // -------------------- defaults --------------------
 const DEFAULT_PROFILE = {
   username: null,
+  usernameLower: null,
   title: "Student",
   email: null,
+  emailLower: null,
   gender: "Prefer Not to Say",
   birthday: null,
   xp: 0,
@@ -18,53 +18,54 @@ const DEFAULT_PROFILE = {
   achievements: [],
   streak: 0,
   bannerColor: "#00c4d4",
+  bannerImage: null,
   avatar: "Images/user.png",
   createdAt: new Date()
 };
 
 const ACHIEVEMENTS_DEFS = [
   // Task done
-  { id: "first_task", title: "First Task", desc: "Complete your first task", icon: "🎯" }, // +50 XP
-  { id: "five_tasks", title: "Five Tasks", desc: "Complete 5 tasks", icon: "✅" }, // +100 XP
-  { id: "ten_tasks", title: "Ten Tasks", desc: "Complete 10 tasks", icon: "📝" }, // +150 XP
-  { id: "twenty_tasks", title: "Twenty Tasks", desc: "Complete 20 tasks", icon: "📝" }, // +200 XP
-  { id: "thirty_tasks", title: "Thirty Tasks", desc: "Complete 30 tasks", icon: "📝" }, // +250 XP
-  { id: "fifty_tasks", title: "Fifty Tasks", desc: "Complete 50 tasks", icon: "🏃‍♂️" }, // +350 XP
-  { id: "seventy_tasks", title: "Seventy Tasks", desc: "Complete 70 tasks", icon: "🏃‍♂️" }, // +450 XP
-  { id: "hundred_tasks", title: "Hundred Tasks", desc: "Complete 100 tasks", icon: "🏆" }, // +600 XP
-  { id: "hundred_fifty_tasks", title: "One Hundred Fifty Tasks", desc: "Complete 150 tasks", icon: "🏆" }, // +800 XP
-  { id: "two_hundred_tasks", title: "Two Hundred Tasks", desc: "Complete 200 tasks", icon: "🏆" }, // +1000 XP
+  { id: "first_task", title: "First Task", desc: "Complete your first task", icon: "track_changes" }, // +50 XP
+  { id: "five_tasks", title: "Five Tasks", desc: "Complete 5 tasks", icon: "task_alt" }, // +100 XP
+  { id: "ten_tasks", title: "Ten Tasks", desc: "Complete 10 tasks", icon: "edit_note" }, // +150 XP
+  { id: "twenty_tasks", title: "Twenty Tasks", desc: "Complete 20 tasks", icon: "edit_note" }, // +200 XP
+  { id: "thirty_tasks", title: "Thirty Tasks", desc: "Complete 30 tasks", icon: "edit_note" }, // +250 XP
+  { id: "fifty_tasks", title: "Fifty Tasks", desc: "Complete 50 tasks", icon: "directions_run" }, // +350 XP
+  { id: "seventy_tasks", title: "Seventy Tasks", desc: "Complete 70 tasks", icon: "directions_run" }, // +450 XP
+  { id: "hundred_tasks", title: "Hundred Tasks", desc: "Complete 100 tasks", icon: "emoji_events" }, // +600 XP
+  { id: "hundred_fifty_tasks", title: "One Hundred Fifty Tasks", desc: "Complete 150 tasks", icon: "emoji_events" }, // +800 XP
+  { id: "two_hundred_tasks", title: "Two Hundred Tasks", desc: "Complete 200 tasks", icon: "emoji_events" }, // +1000 XP
 
   // Level Achievements
-  { id: "level_10", title: "Apprentice Reached", desc: "Reach level 10", icon: "🔰" }, // +500 XP
-  { id: "level_25", title: "Challenger Reached", desc: "Reach level 25", icon: "⚡" }, // +1000 XP
-  { id: "level_40", title: "Achiever Reached", desc: "Reach level 40", icon: "🏅" }, // +1500 XP
-  { id: "level_50", title: "Expert Reached", desc: "Reach level 50", icon: "🎖️" }, // +2000 XP
-  { id: "level_60", title: "Master Reached", desc: "Reach level 60", icon: "🎖️" }, // +2500 XP
-  { id: "level_90", title: "Grandmaster Reached", desc: "Reach level 90", icon: "👑" }, // +4000 XP
-  { id: "level_120", title: "Legend Reached", desc: "Reach level 120", icon: "👑" }, // +6000 XP
-  { id: "level_150", title: "Mythic Reached", desc: "Reach level 150", icon: "👑" }, // +8000 XP
-  { id: "level_170", title: "Immortal Reached", desc: "Reach level 170", icon: "👑" }, // +10000 XP
-  { id: "level_200", title: "Ultimate Reached", desc: "Reach level 200", icon: "👑" }, // +15000 XP
+  { id: "level_10", title: "Apprentice Reached", desc: "Reach level 10", icon: "diamond" }, // +500 XP
+  { id: "level_25", title: "Challenger Reached", desc: "Reach level 25", icon: "bolt" }, // +1000 XP
+  { id: "level_40", title: "Achiever Reached", desc: "Reach level 40", icon: "military_tech" }, // +1500 XP
+  { id: "level_50", title: "Expert Reached", desc: "Reach level 50", icon: "workspace_premium" }, // +2000 XP
+  { id: "level_60", title: "Master Reached", desc: "Reach level 60", icon: "workspace_premium" }, // +2500 XP
+  { id: "level_90", title: "Grandmaster Reached", desc: "Reach level 90", icon: "emoji_events" }, // +4000 XP
+  { id: "level_120", title: "Legend Reached", desc: "Reach level 120", icon: "emoji_events" }, // +6000 XP
+  { id: "level_150", title: "Mythic Reached", desc: "Reach level 150", icon: "emoji_events" }, // +8000 XP
+  { id: "level_170", title: "Immortal Reached", desc: "Reach level 170", icon: "emoji_events" }, // +10000 XP
+  { id: "level_200", title: "Ultimate Reached", desc: "Reach level 200", icon: "emoji_events" }, // +15000 XP
 
   // Achievements unlocked
-  { id: "achievements_10", title: "Collector 10", desc: "Unlock 10 achievements", icon: "🏆" }, // +200 XP
-  { id: "achievements_15", title: "Collector 15", desc: "Unlock 15 achievements", icon: "🏆" }, // +300 XP
-  { id: "achievements_20", title: "Collector 20", desc: "Unlock 20 achievements", icon: "🥇" } // +500 XP
+  { id: "achievements_10", title: "Collector 10", desc: "Unlock 10 achievements", icon: "emoji_events" }, // +200 XP
+  { id: "achievements_15", title: "Collector 15", desc: "Unlock 15 achievements", icon: "emoji_events" }, // +300 XP
+  { id: "achievements_20", title: "Collector 20", desc: "Unlock 20 achievements", icon: "military_tech" } // +500 XP
 ];
 
 
 
 // XP / level helpers
 function xpNeededForLevel(level) {
-  if (level <= 1) return 100;
-  return 100 * Math.pow(4, level - 1);
+  if (level <= 1) return 120;
+  return 120 + (level - 1) * 40;
 }
 function computeLevelFromTotalXP(totalXP) {
   let level = 1;
   let remaining = totalXP;
   let required = xpNeededForLevel(1);
-  while (remaining >= required && level < 100) {
+  while (remaining >= required && level < 200) {
     remaining -= required;
     level++;
     required = xpNeededForLevel(level);
@@ -85,6 +86,16 @@ function getRankFromLevel(level) {
   return "Unranked";
 }
 
+function getTitleFromLevel(level) {
+  const rank = getRankFromLevel(level);
+  return rank === "Unranked" ? "Student" : rank;
+}
+
+function getTitleStyleClass(title) {
+  const normalized = String(title || "").toLowerCase().replace(/\s+/g, "-");
+  return `title-${normalized}`;
+}
+
 // -------------------- DOM refs --------------------
 const profileMain = document.getElementById("profileMain");
 
@@ -95,7 +106,7 @@ const xpValueEl = document.getElementById("xpValue");
 const tasksValueEl = document.getElementById("tasksValue");
 const achievementsValueEl = document.getElementById("achievementsValue");
 
-const titleSelect = document.getElementById("titleSelect");
+const titleValue = document.getElementById("titleValue");
 const emailInput = document.getElementById("emailInput");
 const genderSelect = document.getElementById("genderSelect");
 const birthdayInput = document.getElementById("birthdayInput");
@@ -119,10 +130,18 @@ const closeAchModal = document.getElementById("closeAchModal");
 
 const bannerBackground = document.getElementById("bannerBackground");
 const changeBannerBtn = document.getElementById("changeBannerBtn");
-const bannerColorPicker = document.getElementById("bannerColorPicker");
+const bannerImageInput = document.getElementById("bannerImageInput");
 
 const editAvatarBtn = document.getElementById("editAvatarBtn");
 const avatarInput = document.getElementById("avatarInput");
+const avatarActionModal = document.getElementById("avatarActionModal");
+const changeAvatarBtn = document.getElementById("changeAvatarBtn");
+const changeBorderBtn = document.getElementById("changeBorderBtn");
+const cancelAvatarAction = document.getElementById("cancelAvatarAction");
+const borderSelectModal = document.getElementById("borderSelectModal");
+const borderSelectGrid = document.getElementById("borderSelectGrid");
+const borderSelectEmpty = document.getElementById("borderSelectEmpty");
+const closeBorderSelect = document.getElementById("closeBorderSelect");
 
 const infoNameEl = document.getElementById("infoName");
 
@@ -196,13 +215,19 @@ function showToast(msg) {
   console.log("[profile] " + msg);
 }
 
+function iconMarkup(name) {
+  return `<span class="material-symbols-outlined" aria-hidden="true">${name}</span>`;
+}
+
 // create profile if missing
 async function createDefaultProfileIfMissing(userRef, user) {
   const snap = await getDoc(userRef);
   if (!snap.exists()) {
     const base = Object.assign({}, DEFAULT_PROFILE);
     base.username = user.displayName || (user.email ? user.email.split("@")[0] : "User");
+    base.usernameLower = base.username ? base.username.toLowerCase() : null;
     base.email = user.email || null;
+    base.emailLower = base.email ? base.email.toLowerCase() : null;
     base.createdAt = new Date();
     await setDoc(userRef, base, { merge: true });
     return base;
@@ -218,7 +243,7 @@ function renderAchievementsPreview(ownedArray) {
     const earned = Array.isArray(ownedArray) && ownedArray.includes(def.id);
     const div = document.createElement("div");
     div.className = "achievement-card " + (earned ? "earned" : "locked");
-    div.innerHTML = `<div class="achievement-icon">${def.icon}</div>
+    div.innerHTML = `<div class="achievement-icon">${iconMarkup(def.icon)}</div>
                      <h3>${def.title}</h3>
                      <p>${def.desc}</p>
                      ${earned ? `<span class="achievement-date">Unlocked</span>` : `<span class="achievement-progress">Locked</span>`}`;
@@ -235,10 +260,10 @@ function renderAllAchievementsModal(ownedArray) {
     card.style.flexDirection = "column";
     card.style.alignItems = "center";
     card.innerHTML = `
-      <div class="achievement-icon">${def.icon}</div>
-      <h3 style="color:${earned ? '#121212' : '#AAAAAA'}">${def.title}</h3>
+      <div class="achievement-icon">${iconMarkup(def.icon)}</div>
+      <h3 style="color:${earned ? '#344F1F' : '#AAAAAA'}">${def.title}</h3>
       <p style="opacity:.9; text-align:center;">${def.desc}</p>
-      <div style="margin-top:6px; font-weight:600; color:${earned ? '#00ADB5' : '#AAAAAA'}">
+      <div style="margin-top:6px; font-weight:600; color:${earned ? '#344F1F' : '#AAAAAA'}">
         ${earned ? 'Earned' : 'Locked'}
       </div>
     `;
@@ -246,34 +271,52 @@ function renderAllAchievementsModal(ownedArray) {
   }
 }
 
+const viewUserId = new URLSearchParams(window.location.search).get("uid");
+
 // -------------------- main auth/load --------------------
 auth.onAuthStateChanged(async (user) => {
   if (!user) {
     // allow firebase to restore session; if still no user, redirect
     setTimeout(() => {
-      if (!auth.currentUser) window.location.href = "log-in.html";
+      if (!auth.currentUser) window.location.href = "Log-in.html";
     }, 700);
     return;
   }
 
-  const userRef = doc(db, "users", user.uid);
+  const isViewingOther = viewUserId && viewUserId !== user.uid;
+  const allowEdits = !isViewingOther;
+  const userRef = doc(db, "users", isViewingOther ? viewUserId : user.uid);
   userRefGlobal = userRef;
 
   // ensure profile exists
-  const profile = await createDefaultProfileIfMissing(userRef, user);
+  let profile = null;
+  if (isViewingOther) {
+    const snap = await getDoc(userRef);
+    if (!snap.exists()) {
+      showNotification("We couldn't find that profile.", "warning");
+      return;
+    }
+    profile = snap.data();
+  } else {
+    profile = await createDefaultProfileIfMissing(userRef, user);
+  }
   // merge missing fields
   const merged = Object.assign({}, DEFAULT_PROFILE, profile);
   if (!Array.isArray(merged.achievements)) merged.achievements = [];
 
   currentProfile = merged;
 
-  // populate UI
-  displayNameEl.textContent = user.displayName || merged.username || "User";
-  infoNameEl.textContent = user.displayName || merged.username || "User";
+  const isAdminUser =
+    merged.isAdmin === true || String(merged.role || "").toLowerCase() === "admin";
+  const avatarWrapperEl = document.querySelector(".avatar-wrapper");
+  if (avatarWrapperEl) {
+    avatarWrapperEl.classList.toggle("admin-border", isAdminUser);
+  }
 
-  // title dropdown
-  const options = Array.from(titleSelect.options).map(o => o.value);
-  titleSelect.value = options.includes(merged.title) ? merged.title : options[0];
+  // populate UI
+  const displayName = merged.username || user.displayName || "User";
+  displayNameEl.textContent = displayName;
+  infoNameEl.textContent = displayName;
 
   // personal inputs (start disabled)
   emailInput.value = merged.email || user.email || "";
@@ -281,13 +324,35 @@ auth.onAuthStateChanged(async (user) => {
   birthdayInput.value = merged.birthday || "";
   originalEmail = emailInput.value;
 
+  if (allowEdits) {
+    const lowerUpdates = {};
+    if (merged.username && !merged.usernameLower) {
+      lowerUpdates.usernameLower = merged.username.toLowerCase();
+    }
+    if ((merged.email || user.email) && !merged.emailLower) {
+      lowerUpdates.emailLower = (merged.email || user.email).toLowerCase();
+    }
+    if (Object.keys(lowerUpdates).length) {
+      updateDoc(userRef, lowerUpdates).catch(() => {});
+    }
+  }
+
   // Calculate and display age
   if (merged.birthday) updateAgeDisplay(merged.birthday);
 
 
   // avatar & banner
   profileImageEl.src = merged.avatar || "Images/user.png";
-  bannerBackground.style.background = merged.bannerColor || "#00c4d4";
+  if (merged.bannerImage) {
+    bannerBackground.style.backgroundImage = `url('${merged.bannerImage}')`;
+  } else {
+    bannerBackground.style.background = merged.bannerColor || "#00c4d4";
+    bannerBackground.style.backgroundImage = "";
+  }
+
+  if (avatarWrapperEl && merged.borderChoice) {
+    avatarWrapperEl.setAttribute("data-border", String(merged.borderChoice));
+  }
 
   // stats
   const xp = Number(merged.xp || 0);
@@ -311,10 +376,12 @@ auth.onAuthStateChanged(async (user) => {
     { id: "two_hundred_tasks", threshold: 200, xp: 1000 }
   ];
 
-  for (const taskAch of TASK_ACHIEVEMENTS_XP) {
-    if (tasksDone >= taskAch.threshold && !earnedAchievements.includes(taskAch.id)) {
-      earnedAchievements.push(taskAch.id);
-      totalXP += taskAch.xp;
+  if (!isViewingOther) {
+    for (const taskAch of TASK_ACHIEVEMENTS_XP) {
+      if (tasksDone >= taskAch.threshold && !earnedAchievements.includes(taskAch.id)) {
+        earnedAchievements.push(taskAch.id);
+        totalXP += taskAch.xp;
+      }
     }
   }
 
@@ -333,14 +400,27 @@ auth.onAuthStateChanged(async (user) => {
     { id: "level_200", threshold: 200, xp: 15000 }
   ];
 
-  for (const lvlAch of LEVEL_ACHIEVEMENTS_XP) {
-    if (level >= lvlAch.threshold && !earnedAchievements.includes(lvlAch.id)) {
-      earnedAchievements.push(lvlAch.id);
-      totalXP += lvlAch.xp;
+  if (!isViewingOther) {
+    for (const lvlAch of LEVEL_ACHIEVEMENTS_XP) {
+      if (level >= lvlAch.threshold && !earnedAchievements.includes(lvlAch.id)) {
+        earnedAchievements.push(lvlAch.id);
+        totalXP += lvlAch.xp;
+      }
     }
   }
 
-  await updateDoc(userRef, { achievements: earnedAchievements, xp: totalXP });
+  const autoTitle = getTitleFromLevel(level);
+  titleValue.textContent = autoTitle;
+  titleValue.className = "";
+  titleValue.classList.add("title-badge", getTitleStyleClass(autoTitle));
+
+  if (!isViewingOther) {
+    await updateDoc(userRef, {
+      achievements: earnedAchievements,
+      xp: totalXP,
+      title: autoTitle
+    });
+  }
 
   xpValueEl.textContent = totalXP.toLocaleString();
   statXP.textContent = totalXP.toLocaleString();
@@ -354,7 +434,7 @@ auth.onAuthStateChanged(async (user) => {
   levelBadgeEl.textContent = level;
   const percent = xpForLevel ? Math.min(100, (xpIntoLevel / xpForLevel) * 100) : 0;
   levelFill.style.width = percent + "%";
-  levelText.textContent = `Level ${level} • ${xpIntoLevel}/${xpForLevel} XP to next level`;
+  levelText.textContent = `Level ${level} \u2022 ${xpIntoLevel}/${xpForLevel} XP to next level`;
 
   statRank.textContent = getRankFromLevel(level);
 
@@ -365,16 +445,14 @@ auth.onAuthStateChanged(async (user) => {
   hidePageUntilReady();
 
   // ---------- event handlers that update DB ----------
-
-  // title change (user chooses from dropdown) -> save to DB immediately
-  titleSelect.addEventListener("change", async () => {
-    try {
-      await updateDoc(userRef, { title: titleSelect.value });
-      showToast("Title updated");
-    } catch (err) {
-      console.error("Failed saving title", err);
-    }
-  });
+  if (!allowEdits) {
+    changeBannerBtn.style.display = "none";
+    editAvatarBtn.style.display = "none";
+    saveInfoBtn.style.display = "none";
+    emailInput.disabled = true;
+    genderSelect.disabled = true;
+    birthdayInput.disabled = true;
+  }
 
   // -------------------- Personal Info Edit --------------------
 
@@ -390,106 +468,109 @@ auth.onAuthStateChanged(async (user) => {
     updateAgeDisplay(birthdayInput.value);
   });
 
-  saveInfoBtn.addEventListener("click", async () => {
-    if (!editing) {
-      // ----- ENTER EDIT MODE -----
-      editing = true;
+  if (allowEdits) {
+    saveInfoBtn.addEventListener("click", async () => {
+      if (!editing) {
+        // ----- ENTER EDIT MODE -----
+        editing = true;
 
-      // enable editable fields
-      infoNameEl.contentEditable = true;
-      infoNameEl.classList.add("editable");
-      genderSelect.disabled = false;
-      birthdayInput.disabled = false;
+        // enable editable fields
+        infoNameEl.contentEditable = true;
+        infoNameEl.classList.add("editable");
+        genderSelect.disabled = false;
+        birthdayInput.disabled = false;
 
-      // keep email locked
-      emailInput.disabled = true;
+        // keep email locked
+        emailInput.disabled = true;
 
-      saveInfoBtn.textContent = "Save";
+        saveInfoBtn.textContent = "Save";
 
-      // create cancel button
-      cancelBtn = document.createElement("button");
-      cancelBtn.textContent = "Cancel";
-      cancelBtn.className = "cancel-info-btn";
-      saveInfoBtn.insertAdjacentElement("afterend", cancelBtn);
+        // create cancel button
+        cancelBtn = document.createElement("button");
+        cancelBtn.textContent = "Cancel";
+        cancelBtn.className = "cancel-info-btn";
+        saveInfoBtn.insertAdjacentElement("afterend", cancelBtn);
 
-      // cancel handler
-      cancelBtn.addEventListener("click", () => {
-        // revert values to current profile data
-        infoNameEl.textContent = currentProfile.username || "User";
-        genderSelect.value = currentProfile.gender || "";
-        birthdayInput.value = currentProfile.birthday || "";
-        updateAgeDisplay(currentProfile.birthday || "");
+        // cancel handler
+        cancelBtn.addEventListener("click", () => {
+          // revert values to current profile data
+          infoNameEl.textContent = currentProfile.username || "User";
+          genderSelect.value = currentProfile.gender || "";
+          birthdayInput.value = currentProfile.birthday || "";
+          updateAgeDisplay(currentProfile.birthday || "");
 
-        // lock everything again
-        infoNameEl.contentEditable = false;
-        infoNameEl.classList.remove("editable");
-        genderSelect.disabled = true;
-        birthdayInput.disabled = true;
+          // lock everything again
+          infoNameEl.contentEditable = false;
+          infoNameEl.classList.remove("editable");
+          genderSelect.disabled = true;
+          birthdayInput.disabled = true;
 
-        editing = false;
-        saveInfoBtn.textContent = "Edit";
-        if (cancelBtn) cancelBtn.remove();
-      });
+          editing = false;
+          saveInfoBtn.textContent = "Edit";
+          if (cancelBtn) cancelBtn.remove();
+        });
 
-    } else {
-      // ----- SAVE MODE -----
-      const newName = infoNameEl.textContent.trim() || "User";
-      const newGender = genderSelect.value;
-      const newBirthday = birthdayInput.value;
-      const newAge = calculateAge(newBirthday);
+      } else {
+        // ----- SAVE MODE -----
+        const newName = infoNameEl.textContent.trim() || "User";
+        const newGender = genderSelect.value;
+        const newBirthday = birthdayInput.value;
+        const newAge = calculateAge(newBirthday);
 
-      // optional phone validation if you have phone field
-      const phoneRegex = /^09\d{9}$/;
-      if (typeof newPhone !== "undefined" && !phoneRegex.test(newPhone)) {
-        showNotification("Please enter a valid mobile number (e.g., 09123456789).");
-        return;
-      }
+        // optional phone validation if you have phone field
+        const phoneRegex = /^09\d{9}$/;
+        if (typeof newPhone !== "undefined" && !phoneRegex.test(newPhone)) {
+          showNotification("Please enter a valid mobile number (e.g., 09123456789).");
+          return;
+        }
 
-      try {
-        // update Firestore document
+        try {
+          // update Firestore document
         await updateDoc(userRefGlobal, {
           username: newName,
+          usernameLower: newName.toLowerCase(),
           gender: newGender,
           birthday: newBirthday,
           age: newAge
         });
 
-        // also update Firebase Auth profile
-        await updateProfile(auth.currentUser, {
-          displayName: newName
-        });
+          // also update Firebase Auth profile
+          await updateProfile(auth.currentUser, {
+            displayName: newName
+          });
 
-        // update local variables
-        currentProfile.username = newName;
-        currentProfile.gender = newGender;
-        currentProfile.birthday = newBirthday;
+          // update local variables
+          currentProfile.username = newName;
+          currentProfile.gender = newGender;
+          currentProfile.birthday = newBirthday;
 
-        updateAgeDisplay(newBirthday);
+          updateAgeDisplay(newBirthday);
 
-        // update displayed name
-        displayNameEl.textContent = newName;
-        infoNameEl.textContent = newName;
+          // update displayed name
+          displayNameEl.textContent = newName;
+          infoNameEl.textContent = newName;
 
-        // lock fields again
-        infoNameEl.contentEditable = false;
-        infoNameEl.classList.remove("editable");
-        genderSelect.disabled = true;
-        birthdayInput.disabled = true;
+          // lock fields again
+          infoNameEl.contentEditable = false;
+          infoNameEl.classList.remove("editable");
+          genderSelect.disabled = true;
+          birthdayInput.disabled = true;
 
-        editing = false;
-        saveInfoBtn.textContent = "Edit";
-        if (cancelBtn) cancelBtn.remove();
+          editing = false;
+          saveInfoBtn.textContent = "Edit";
+          if (cancelBtn) cancelBtn.remove();
 
-        showToast("Profile info saved successfully!");
-      } catch (err) {
-        console.error("Failed saving profile info:", err);
-        showNotification("Failed to save info. Please check the console.");
+          showToast("Profile info saved successfully!");
+        } catch (err) {
+          console.error("Failed saving profile info:", err);
+          showNotification("Couldn't save your info. Please try again.");
 
-        genderSelect.disabled = true;
-        birthdayInput.disabled = true;
+          genderSelect.disabled = true;
+          birthdayInput.disabled = true;
+        }
       }
-    }
-  });
+    });
+  }
 
   // -------------------- Helper: Age Calculation --------------------
   function calculateAge(birthday) {
@@ -511,33 +592,200 @@ auth.onAuthStateChanged(async (user) => {
 
 
   // -------------------- Email click protection --------------------
-  emailInput.addEventListener("click", () => {
-    if (editing) {
-      showNotification("Email cannot be changed.");
-    }
-  });
+  if (allowEdits) {
+    emailInput.addEventListener("click", () => {
+      if (editing) {
+        showNotification("Email can't be changed here.");
+      }
+    });
+  }
 
 
-  // Change banner button -> open color picker and save
-  changeBannerBtn.addEventListener("click", () => bannerColorPicker.click());
-  bannerColorPicker.addEventListener("input", async (e) => {
-    const color = e.target.value;
-    bannerBackground.style.background = color;
-    try {
-      await updateDoc(userRef, { bannerColor: color });
-      showToast("Banner color saved");
-    } catch (err) {
-      console.error("Failed saving banner color", err);
+  const MAX_BANNER_MB = 1;
+  const MAX_BANNER_BYTES = MAX_BANNER_MB * 1024 * 1024;
+  const MAX_INPUT_MB = 5;
+  const MAX_INPUT_BYTES = MAX_INPUT_MB * 1024 * 1024;
+
+  // Change banner button -> upload image and save
+  if (allowEdits) {
+    changeBannerBtn.addEventListener("click", () => {
+      showNotification("We'll resize the image to fit the size limit.", "info");
+      bannerImageInput.click();
+    });
+    bannerImageInput.addEventListener("change", async (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+
+    if (file.size > MAX_INPUT_BYTES) {
+      showNotification(`File is too large. Max size is ${MAX_INPUT_MB} MB.`, "warning");
+      bannerImageInput.value = "";
+      return;
     }
-  });
+
+      try {
+        const compressedDataUrl = await compressBannerImage(file, MAX_BANNER_BYTES);
+        if (!compressedDataUrl) {
+          showNotification("That image is still too large. Please choose a smaller one.", "warning");
+          return;
+        }
+
+        bannerBackground.style.backgroundImage = `url('${compressedDataUrl}')`;
+        await updateDoc(userRef, { bannerImage: compressedDataUrl });
+        showToast("Banner image saved");
+      } catch (err) {
+        console.error("Failed saving banner image", err);
+        showNotification("Couldn't save the banner. Please try again.", "error");
+      }
+    });
+  }
+
+  function dataUrlToBytes(dataUrl) {
+    const base64 = dataUrl.split(",")[1] || "";
+    return Math.floor((base64.length * 3) / 4);
+  }
+
+  function loadImageFromFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function compressBannerImage(file, maxBytes) {
+    const img = await loadImageFromFile(file);
+    const maxWidth = 1600;
+    const maxHeight = 600;
+    let { width, height } = img;
+    const scale = Math.min(1, maxWidth / width, maxHeight / height);
+    width = Math.round(width * scale);
+    height = Math.round(height * scale);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, width, height);
+
+    let quality = 0.85;
+    let dataUrl = canvas.toDataURL("image/jpeg", quality);
+    while (dataUrlToBytes(dataUrl) > maxBytes && quality > 0.5) {
+      quality -= 0.05;
+      dataUrl = canvas.toDataURL("image/jpeg", quality);
+    }
+
+    return dataUrlToBytes(dataUrl) <= maxBytes ? dataUrl : null;
+  }
 
 
   // Avatar upload (simplified for Firestore)
-  editAvatarBtn.addEventListener("click", () => avatarInput.click());
+  if (allowEdits) {
+    const openAvatarModal = () => {
+      if (!avatarActionModal) return;
+      avatarActionModal.classList.add("active");
+      avatarActionModal.setAttribute("aria-hidden", "false");
+    };
 
-  avatarInput.addEventListener("change", async (ev) => {
-    const file = ev.target.files && ev.target.files[0];
-    if (!file) return;
+    const closeAvatarModal = () => {
+      if (!avatarActionModal) return;
+      avatarActionModal.classList.remove("active");
+      avatarActionModal.setAttribute("aria-hidden", "true");
+    };
+
+    editAvatarBtn.addEventListener("click", openAvatarModal);
+
+    changeAvatarBtn?.addEventListener("click", () => {
+      closeAvatarModal();
+      avatarInput.click();
+    });
+
+    changeBorderBtn?.addEventListener("click", () => {
+      closeAvatarModal();
+      openBorderSelectModal();
+    });
+
+    cancelAvatarAction?.addEventListener("click", closeAvatarModal);
+    avatarActionModal?.addEventListener("click", (event) => {
+      if (event.target === avatarActionModal) closeAvatarModal();
+    });
+
+    const openBorderSelectModal = () => {
+      if (!borderSelectModal) return;
+      borderSelectModal.classList.add("active");
+      borderSelectModal.setAttribute("aria-hidden", "false");
+      loadOwnedBorders();
+    };
+
+    const closeBorderSelectModal = () => {
+      if (!borderSelectModal) return;
+      borderSelectModal.classList.remove("active");
+      borderSelectModal.setAttribute("aria-hidden", "true");
+    };
+
+    closeBorderSelect?.addEventListener("click", closeBorderSelectModal);
+    borderSelectModal?.addEventListener("click", (event) => {
+      if (event.target === borderSelectModal) closeBorderSelectModal();
+    });
+
+    async function loadOwnedBorders() {
+      if (!borderSelectGrid || !borderSelectEmpty || !userRefGlobal) return;
+      borderSelectGrid.innerHTML = "";
+      borderSelectEmpty.classList.remove("visible");
+
+      try {
+        const snap = await getDoc(userRefGlobal);
+        if (!snap.exists()) {
+          borderSelectEmpty.classList.add("visible");
+          return;
+        }
+        const data = snap.data() || {};
+        const owned = Array.isArray(data.purchasedBorders) ? data.purchasedBorders : [];
+        const ownedList = owned.map((b) => String(b));
+        if (!ownedList.length) {
+          borderSelectEmpty.classList.add("visible");
+          return;
+        }
+
+        const currentBorder = avatarWrapperEl?.getAttribute("data-border");
+        ownedList.forEach((borderId) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "border-select-card";
+          if (currentBorder === borderId) {
+            card.classList.add("active");
+          }
+          const img = document.createElement("img");
+          img.src = `borders/border${borderId}.png`;
+          img.alt = `Border ${borderId}`;
+          card.appendChild(img);
+          card.addEventListener("click", async () => {
+            avatarWrapperEl?.setAttribute("data-border", borderId);
+            try {
+              await updateDoc(userRefGlobal, { borderChoice: borderId });
+              showToast("Border updated");
+              closeBorderSelectModal();
+            } catch (err) {
+              console.error("Failed to save border:", err);
+              showNotification("Couldn't save the border. Please try again.");
+            }
+          });
+          borderSelectGrid.appendChild(card);
+        });
+      } catch (err) {
+        console.error("Failed loading borders:", err);
+        borderSelectEmpty.classList.add("visible");
+      }
+    }
+
+    avatarInput.addEventListener("change", async (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
 
     const reader = new FileReader();
     reader.onload = async (event) => {
@@ -551,11 +799,12 @@ auth.onAuthStateChanged(async (user) => {
         showToast("Avatar updated successfully!");
       } catch (err) {
         console.error("Failed to save avatar:", err);
-        showNotification("Failed to save avatar. Check console.");
+        showNotification("Couldn't save the avatar. Please try again.");
       }
     };
-    reader.readAsDataURL(file); // Convert to Base64
-  });
+      reader.readAsDataURL(file); // Convert to Base64
+    });
+  }
 
   // see more achievements modal
   seeMoreBtn.addEventListener("click", () => achModal.style.display = "block");

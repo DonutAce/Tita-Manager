@@ -2,101 +2,139 @@ import {
   auth,
   db,
   createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  fetchSignInMethodsForEmail,
   doc,
   setDoc,
   GoogleAuthProvider,
   signInWithPopup,
-  signInAnonymously
+  signInAnonymously,
+  linkWithCredential
 } from "./firebase.js";
 
 const form = document.getElementById("signup-form");
 const messageBox = document.getElementById("message");
+const googleBtn = document.getElementById("googleBtn");
+const anonBtn = document.getElementById("anonBtn");
 
-// Helper function to show messages
 function showMessage(text, type = "error") {
   messageBox.textContent = text;
-  messageBox.className = "message " + type;
+  messageBox.className = `message ${type}`;
   messageBox.style.display = "block";
-
-  // Auto-hide after 2 seconds
   setTimeout(() => {
     messageBox.style.display = "none";
-  }, 2000);
+  }, 2500);
 }
 
-// --- Email/Password signup ---
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+async function upsertUser(user, extra = {}) {
+  await setDoc(
+    doc(db, "users", user.uid),
+    {
+      username: user.displayName || extra.username || "NoName",
+      email: user.email || extra.email || null,
+      createdAt: new Date(),
+      ...extra
+    },
+    { merge: true }
+  );
+}
+
+async function redirectHome(message) {
+  showMessage(message, "success");
+  setTimeout(() => {
+    window.location.href = "home.html";
+  }, 1800);
+}
+
+async function resolveGoogleCollision(error) {
+  if (error.code !== "auth/account-exists-with-different-credential") {
+    showMessage(error.message, "error");
+    return;
+  }
+
+  const email = error.customData?.email;
+  const pendingCredential = GoogleAuthProvider.credentialFromError(error);
+  if (!email || !pendingCredential) {
+    showMessage("Account exists already. Sign in with the original method first.", "error");
+    return;
+  }
+
+  let methods = [];
+  try {
+    methods = await fetchSignInMethodsForEmail(auth, email);
+  } catch (lookupErr) {
+    console.error("Provider lookup failed:", lookupErr.message);
+  }
+
+  if (methods.includes("password") || (methods.length === 0 && document.getElementById("password")?.value?.trim())) {
+    const password = (document.getElementById("password")?.value || "").trim();
+    if (!password) {
+      showMessage("Enter your existing account password, then press Google again.", "error");
+      return;
+    }
+
+    try {
+      const emailLogin = await signInWithEmailAndPassword(auth, email, password);
+      await linkWithCredential(emailLogin.user, pendingCredential);
+      await upsertUser(emailLogin.user);
+      await redirectHome("Account linked successfully. Redirecting...");
+      return;
+    } catch {
+      showMessage("Password is incorrect for this email.", "error");
+      return;
+    }
+  }
+
+  if (methods.length === 0) {
+    showMessage("Enter your existing email/password, log in once, then use Google.", "error");
+    return;
+  }
+
+  showMessage("This email already uses another sign-in method.", "error");
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
   const username = document.getElementById("username").value;
 
   try {
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    const user = userCredential.user;
-
-    await setDoc(doc(db, "users", user.uid), {
-      username,
-      email,
-      createdAt: new Date()
-    });
-
-    showMessage("Signup successful! Redirecting...", "success");
-
-    setTimeout(() => {
-      window.location.href = "home.html";
-    }, 2000);
+    const credential = await createUserWithEmailAndPassword(auth, email, password);
+    await upsertUser(credential.user, { username, email });
+    await redirectHome("Signup successful! Redirecting...");
   } catch (error) {
     console.error("Error signing up:", error.message);
-    showMessage("⚠️ " + error.message, "error");
+    showMessage(error.message, "error");
   }
 });
 
-// --- Google signup ---
-document.getElementById("googleBtn").addEventListener("click", async () => {
-  const provider = new GoogleAuthProvider();
+googleBtn.addEventListener("click", async () => {
   try {
-    const result = await signInWithPopup(auth, provider);
-    const user = result.user;
-
-    await setDoc(doc(db, "users", user.uid), {
-      username: user.displayName || "NoName",
-      email: user.email,
-      createdAt: new Date()
-    }, { merge: true });
-
-    showMessage("Google signup successful! Redirecting...", "success");
-
-    setTimeout(() => {
-      window.location.href = "home.html";
-    }, 2000);
+    const result = await signInWithPopup(auth, new GoogleAuthProvider());
+    await upsertUser(result.user);
+    await redirectHome("Google signup successful! Redirecting...");
   } catch (error) {
-    console.error("Google signup error:", error.message);
-    showMessage("⚠️ " + error.message, "error");
+    if (error.code !== "auth/account-exists-with-different-credential") {
+      console.error("Google signup error:", error.message);
+    }
+    await resolveGoogleCollision(error);
   }
 });
 
-// --- Anonymous signup ---
-document.getElementById("anonBtn").addEventListener("click", async () => {
+anonBtn.addEventListener("click", async () => {
   try {
     const result = await signInAnonymously(auth);
-    const user = result.user;
-
-    await setDoc(doc(db, "users", user.uid), {
+    await upsertUser(result.user, {
       username: "Anonymous",
       email: null,
-      createdAt: new Date(),
       isAnonymous: true
-    }, { merge: true });
-
-    showMessage("Signed in anonymously! Redirecting...", "success");
-
-    setTimeout(() => {
-      window.location.href = "home.html";
-    }, 2000);
+    });
+    await redirectHome("Signed in anonymously! Redirecting...");
   } catch (error) {
     console.error("Anonymous signup error:", error.message);
-    showMessage("⚠️ " + error.message, "error");
+    showMessage(error.message, "error");
   }
 });
+

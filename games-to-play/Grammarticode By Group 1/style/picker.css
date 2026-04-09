@@ -29,7 +29,7 @@ body::before {
   animation: glowPulse 6s ease-in-out infinite;
 }
 
-/* Main Layout */
+
 .quiz-main {
   display: flex;
   flex-direction: column;
@@ -38,7 +38,7 @@ body::before {
   z-index: 2;
 }
 
-/* Quiz Section */
+
 .quiz-section {
   flex: 1;
   display: flex;
@@ -49,7 +49,7 @@ body::before {
   min-height: 60vh;
 }
 
-/* Hero Section */
+
 .hero-section {
   margin-bottom: 2rem;
   text-align: center;
@@ -90,7 +90,7 @@ body::before {
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-/* UNIFIED BUTTON STYLES */
+
 .primary-button, .secondary-button, .difficulty-button, .options button, .option-btn, .result button, .play-again-button, .go-home-button {
   position: relative;
   padding: 1rem 2rem;
@@ -111,7 +111,7 @@ body::before {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
-/* Primary Button (Start Game, Results) */
+
 .primary-button, .result button {
   background: linear-gradient(135deg, #DC143C 0%, #B22222 50%, #8B0000 100%);
   box-shadow: 0 8px 25px rgba(220, 20, 60, 0.4),
@@ -125,7 +125,7 @@ body::before {
   background: linear-gradient(135deg, #FF1744 0%, #DC143C 50%, #B22222 100%);
 }
 
-/* Secondary Button (Home) */
+
 .secondary-button {
   background: linear-gradient(135deg, #6B73FF 0%, #9D4EDD 50%, #C77DFF 100%);
   box-shadow: 0 8px 25px rgba(107, 115, 255, 0.4),
@@ -139,7 +139,7 @@ body::before {
   background: linear-gradient(135deg, #7C83FF 0%, #B865DD 50%, #D893FF 100%);
 }
 
-/* Play Again Button (Green) */
+
 .play-again-button {
   background: linear-gradient(135deg, #10B981 0%, #34D399 50%, #6EE7B7 100%);
   box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4),
@@ -153,7 +153,7 @@ body::before {
   background: linear-gradient(135deg, #059669 0%, #10B981 50%, #34D399 100%);
 }
 
-/* Go Home Button (Brown) */
+
 .go-home-button {
   background: linear-gradient(135deg, #6B73FF 0%, #9D4EDD 50%, #C77DFF 100%);
   box-shadow: 0 8px 25px rgba(107, 115, 255, 0.4),
@@ -167,7 +167,7 @@ body::before {
   background: linear-gradient(135deg, #654321 0%, #8B4513 50%, #A0522D 100%);
 }
 
-/* Difficulty Buttons */
+
 .difficulty-button {
   background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 50%, #C4B5FD 100%);
   box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4),
@@ -199,7 +199,7 @@ body::before {
   transform: translateY(-5px) scale(1.05);
 }
 
-/* Name Section */
+
 .name-section {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
@@ -236,7 +236,7 @@ body::before {
   box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.1);
 }
 
-/* Tab Buttons (Language Selection) */
+
 .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -320,7 +320,7 @@ body::before {
   opacity: 1;
 }
 
-/* Quiz Box */
+
 .quiz-box {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
@@ -355,7 +355,7 @@ body::before {
   gap: 0.5rem;
 }
 
-/* Option Buttons (Quiz answers) */
+
 .options button, .option-btn {
   padding: 0.75rem 1.25rem;
   border: none;
@@ -413,7 +413,7 @@ body::before {
   margin-bottom: 1rem;
 }
 
-/* Leaderboard */
+
 .leaderboard {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
@@ -473,7 +473,7 @@ body::before {
   font-weight: 600;
 }
 
-/* Animations */
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -543,7 +543,7 @@ body::before {
   }
 }
 
-/* Responsive Design */
+
 @media (max-width: 768px) {
   .quiz-section {
     padding: 1rem;

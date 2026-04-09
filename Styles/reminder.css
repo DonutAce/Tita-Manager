@@ -1,4 +1,4 @@
-body {
+﻿body {
     font-family: 'Poppins', sans-serif;
     background: #121212;
     color: #f5f5f5;
@@ -10,7 +10,7 @@ body {
     text-align: center;
     padding: 20px;
     background: linear-gradient(135deg, #1a1a1a, #222);
-    border-bottom: 2px solid #00ADB5;
+    border-bottom: 2px solid var(--accent);
 }
 
 .header h1 {
@@ -37,7 +37,7 @@ body {
 
 .reminder-card {
     background: #2a2a2a;
-    border-left: 6px solid #00ADB5;
+    border-left: 6px solid var(--accent);
     padding: 15px;
     border-radius: 10px;
     transition: all 0.3s ease;
@@ -63,3 +63,5 @@ body {
         padding: 5px;
     }
 }
+
+

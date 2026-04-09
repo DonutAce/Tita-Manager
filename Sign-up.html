@@ -4,50 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign-up on Tita Manager</title>
-  <link rel="stylesheet" href="Styles/Accounting.css"/>
+  <link rel="stylesheet" href="Styles/Accounting.css">
   <link rel="icon" type="image/png" href="Images/icon-logo.png">
 </head>
-<body>
-
-  <div class="wrapper">
-    <form id="signup-form">
-      <h1>Sign-up</h1>
-
-      <div class="input-box">
-        <input type="email" id="email" placeholder="Email" required>
+<body class="auth-page signup-page">
+  <main class="auth-shell">
+    <section class="auth-panel auth-panel-left">
+      <div class="brand-row">
+        <img src="Images/icon-logo.png" alt="Tita Manager logo" class="brand-logo">
+        <p class="brand-name">Tita Manager</p>
       </div>
 
-      <div class="input-box">
-        <input type="text" id="username" placeholder="Username" required>
+      <form id="signup-form" class="auth-form">
+        <h1>Create Account</h1>
+        <p class="auth-subtitle">Start managing tasks and progress in one place.</p>
+
+        <div class="input-box">
+          <input type="email" id="email" placeholder="Email" required>
+        </div>
+
+        <div class="input-box">
+          <input type="text" id="username" placeholder="Username" required>
+        </div>
+
+        <div class="input-box">
+          <input type="password" id="password" placeholder="Password" required>
+        </div>
+
+        <div class="show-password">
+          <label><input type="checkbox" onclick="togglePassword()"> Show Password</label>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <button type="submit" class="btn">Sign Up</button>
+
+        <div class="social-login">
+          <p>Or continue with</p>
+          <div class="social-actions">
+            <button id="googleBtn" class="btn-google" type="button">
+              <img src="Images/google-logo.png" alt="Google">
+              <span>Google</span>
+            </button>
+            <button id="anonBtn" class="btn-anon" type="button">
+              <img src="Images/anonymous-logow.png" alt="Anonymous">
+              <span>Guest</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="register-link">
+          <p>Already have an account? <a href="Log-in.html">Log in</a></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="auth-panel auth-panel-right">
+      <div class="glow-shape"></div>
+      <div class="hero-content">
+        <h2>Get Started.</h2>
+        <p>Build better habits and finish more tasks with a clear daily system.</p>
       </div>
-
-      <div class="input-box">
-        <input type="password" id="password" placeholder="Password" required>
-      </div>
-
-      <div class="show-password">
-        <label><input type="checkbox" onclick="togglePassword()"> Show Password</label>
-      </div>
-
-      <!-- 🔹 Error / Success Message -->
-      <div id="message" class="message"></div>
-
-      <button type="submit" class="btn">Sign-up</button>
-      <div class="register-link">
-        <p>Already have an account? <a href="Log-in.html">Log-in</a></p>
-      </div>
-    </form>
-
-    <!-- Social login buttons -->
-    <div class="social-login">
-      <p>Or sign up with:</p>
-      <button id="googleBtn" class="btn-google"><img src="Images/google-logo.png"> </button>
-      <button id="anonBtn" class="btn-anon"><img src="Images/anonymous-logow.png"> </button>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script type="module" src="js/sign-up.js"></script>
-
   <script>
     function togglePassword() {
       const password = document.getElementById("password");

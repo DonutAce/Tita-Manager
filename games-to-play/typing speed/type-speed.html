@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script type="module" src="../../js/game-exp.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Speed Test ⌨️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e8f5e9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      color: #2e7d32;
+    }
+
+    #game-container {
+      background: #c8e6c9;
+      padding: 30px 50px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 600px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #text-display {
+      font-size: 20px;
+      margin: 20px 0;
+      line-height: 1.5;
+      color: #1b5e20;
+      border: 1px solid #2e7d32;
+      padding: 15px;
+      border-radius: 10px;
+      background-color: #a5d6a7;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      width: 100%;
+      border-radius: 8px;
+      border: 2px solid #2e7d32;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #2e7d32;
+      color: white;
+      margin: 5px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #1b5e20;
+    }
+
+    #score {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Typing Speed Test ⌨️</h1>
+  <div id="game-container">
+    <p>Type the text as fast and accurately as you can!</p>
+    <div id="text-display"></div>
+    <input type="text" id="user-input" placeholder="Start typing here..." disabled>
+    <div>
+      <button id="startBtn">Start Test</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+    <p id="score">WPM: 0 | Accuracy: 0%</p>
+  </div>
+
+  <script>
+    const texts = [
+      "Typing is a useful skill for students and professionals.",
+      "Practice makes perfect, so type as much as you can.",
+      "Fast typing can save time and improve productivity.",
+      "Always focus on accuracy before speed."
+    ];
+
+    const textDisplay = document.getElementById("text-display");
+    const userInput = document.getElementById("user-input");
+    const startBtn = document.getElementById("startBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const scoreEl = document.getElementById("score");
+
+    let selectedText = "";
+    let startTime;
+    let timerRunning = false;
+
+    function startTest() {
+      selectedText = texts[Math.floor(Math.random() * texts.length)];
+      textDisplay.textContent = selectedText;
+      userInput.value = "";
+      userInput.disabled = false;
+      userInput.focus();
+      scoreEl.textContent = "WPM: 0 | Accuracy: 0%";
+      startTime = new Date();
+      timerRunning = true;
+    }
+
+    function endTest() {
+      const endTime = new Date();
+      const timeTaken = (endTime - startTime) / 60000; // minutes
+      const typedText = userInput.value;
+      let correctChars = 0;
+      for (let i = 0; i < typedText.length; i++) {
+        if (typedText[i] === selectedText[i]) correctChars++;
+      }
+      const accuracy = Math.round((correctChars / selectedText.length) * 100);
+      const wpm = Math.round((typedText.length / 5) / timeTaken);
+      scoreEl.textContent = `WPM: ${wpm} | Accuracy: ${accuracy}%`;
+      timerRunning = false;
+      userInput.disabled = true;
+
+      let award = 6;
+      if (wpm >= 60 && accuracy >= 95) award = 25;
+      else if (wpm >= 45 && accuracy >= 90) award = 20;
+      else if (wpm >= 30 && accuracy >= 85) award = 14;
+      else if (wpm >= 20 && accuracy >= 80) award = 10;
+
+      if (window.tmAwardGameXp) {
+        window.tmAwardGameXp({
+          gameId: "typing-speed",
+          amount: award,
+          dailyCap: 60
+        });
+      }
+    }
+
+    userInput.addEventListener("input", () => {
+      if (!timerRunning) return;
+      if (userInput.value === selectedText) {
+        endTest();
+      }
+    });
+
+    startBtn.addEventListener("click", startTest);
+    resetBtn.addEventListener("click", () => {
+      textDisplay.textContent = "";
+      userInput.value = "";
+      scoreEl.textContent = "WPM: 0 | Accuracy: 0%";
+      userInput.disabled = true;
+      timerRunning = false;
+    });
+  </script>
+</body>
+</html>

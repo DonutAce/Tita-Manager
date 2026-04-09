@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script type="module" src="../../js/game-exp.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>History Timeline Game</title>
@@ -169,23 +170,52 @@ const rounds = [
       { event: "First AI chatbot released to the public", year: 2022 },
       { event: "First human space tourism flights", year: 2021 }
     ]
+  },
+  {
+    title: "World Discoveries",
+    events: [
+      { event: "Printing press popularized in Europe", year: 1450 },
+      { event: "First successful vaccination (smallpox)", year: 1796 },
+      { event: "Discovery of penicillin", year: 1928 },
+      { event: "First powered flight by the Wright brothers", year: 1903 },
+      { event: "DNA double helix described", year: 1953 }
+    ]
+  },
+  {
+    title: "Global Events",
+    events: [
+      { event: "United Nations founded", year: 1945 },
+      { event: "India gains independence", year: 1947 },
+      { event: "European Union formed (Maastricht Treaty)", year: 1993 },
+      { event: "Global financial crisis begins", year: 2008 },
+      { event: "COVID-19 declared a pandemic", year: 2020 }
+    ]
   }
 ];
 
-let currentRound = 0;
+let roundOrder = [];
+let currentRoundIndex = 0;
 
 function shuffle(array) {
-  return array.sort(() => Math.random() - 0.5);
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
 }
 
 function loadRound() {
+  if (roundOrder.length === 0) {
+    roundOrder = shuffle([...Array(rounds.length).keys()]);
+  }
+  const roundIndex = roundOrder[currentRoundIndex];
   const timeline = document.getElementById("timeline");
   timeline.innerHTML = "";
   document.getElementById("result").textContent = "";
   document.getElementById("nextRoundBtn").style.display = "none";
-  document.getElementById("roundTitle").textContent = `Round ${currentRound + 1}: ${rounds[currentRound].title}`;
+  document.getElementById("roundTitle").textContent = `Round ${currentRoundIndex + 1}: ${rounds[roundIndex].title}`;
 
-  const shuffled = shuffle([...rounds[currentRound].events]);
+  const shuffled = shuffle([...rounds[roundIndex].events]);
   shuffled.forEach(e => {
     const div = document.createElement("div");
     div.className = "event";
@@ -236,8 +266,9 @@ function getDragAfterElement(container, y) {
 }
 
 document.getElementById("checkBtn").addEventListener("click", () => {
+  const roundIndex = roundOrder[currentRoundIndex];
   const order = [...document.querySelectorAll(".event")];
-  const sorted = [...rounds[currentRound].events].sort((a, b) => a.year - b.year);
+  const sorted = [...rounds[roundIndex].events].sort((a, b) => a.year - b.year);
   let correctCount = 0;
 
   order.forEach((el, i) => {
@@ -252,22 +283,36 @@ document.getElementById("checkBtn").addEventListener("click", () => {
   });
 
   const result = document.getElementById("result");
-  if (correctCount === rounds[currentRound].events.length) {
+  if (correctCount === rounds[roundIndex].events.length) {
     result.textContent = "🎉 Perfect! You arranged all events correctly!";
     document.getElementById("nextRoundBtn").style.display = "inline-block";
+    if (window.tmAwardGameXp) {
+      window.tmAwardGameXp({
+        gameId: "history-timeline",
+        amount: 8,
+        dailyCap: 60
+      });
+    }
   } else {
-    result.textContent = `✅ ${correctCount}/${rounds[currentRound].events.length} correct. Try again!`;
+    result.textContent = `${correctCount}/${rounds[roundIndex].events.length} correct. Try again!`;
   }
 });
 
 document.getElementById("nextRoundBtn").addEventListener("click", () => {
-  currentRound++;
-  if (currentRound < rounds.length) {
+  currentRoundIndex++;
+  if (currentRoundIndex < rounds.length) {
     loadRound();
   } else {
     document.getElementById("timeline").innerHTML = "";
     document.getElementById("roundTitle").textContent = "🏆 Congratulations!";
     document.getElementById("result").textContent = "You completed all history rounds!";
+    if (window.tmAwardGameXp) {
+      window.tmAwardGameXp({
+        gameId: "history-timeline",
+        amount: 20,
+        dailyCap: 60
+      });
+    }
     document.getElementById("checkBtn").style.display = "none";
     document.getElementById("nextRoundBtn").style.display = "none";
   }

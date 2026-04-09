@@ -146,4 +146,40 @@ function updateTaskStatus(userId, taskId, status) {
   } catch (err) {
     console.error("Failed to update task status:", err);
   }
+}y 
+
+
+//clone[]
+
+function updateTaskStatus(userId, taskId, status) {
+  try {
+    var url = `https://firestore.googleapis.com/v1/projects/${FIRESTORE_PROJECT_ID}/databases/(default)/documents/users/${userId}/tasks/${taskId}?updateMask.fieldPaths=status&key=${FIRESTORE_API_KEY}`;
+    var payload = { fields: { status: { stringValue: status } } };
+    var options = {
+      method: "PATCH",
+      contentType: "application/json",
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true
+    };
+    UrlFetchApp.fetch(url, options);
+  } catch (err) {
+    console.error("Failed to update task status:", err);
+  }
+}
+
+
+function updateTaskStatus(userId, taskId, status) {
+  try {
+    var url = `https://firestore.googleapis.com/v1/projects/${FIRESTORE_PROJECT_ID}/databases/(default)/documents/users/${userId}/tasks/${taskId}?updateMask.fieldPaths=status&key=${FIRESTORE_API_KEY}`;
+    var payload = { fields: { status: { stringValue: status } } };
+    var options = {
+      method: "PATCH",
+      contentType: "application/json",
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true
+    };
+    UrlFetchApp.fetch(url, options);
+  } catch (err) {
+    console.error("Failed to update task status:", err);
+  }
 }
